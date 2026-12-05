@@ -1,0 +1,2000 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Математика, 2 класс (Л. Г. Петерсон): методическое пособие с тренажёрами</title>
+<style>
+  :root {
+    --bg: #f5f8fc; --card: #ffffff; --text: #1f2328; --muted: #5f6b7a; --border: #d5dde8;
+    --accent: #2563eb; --accent-soft: #eaf2ff;
+    --ok: #067647; --ok-bg: #ecfdf3; --bad: #b42318; --bad-bg: #fef3f2;
+    --p1: #16a34a; --p2: #ea580c; --p3: #0891b2; --sun: #facc15;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+  .container { width: min(1040px, calc(100% - 28px)); margin: 0 auto; padding: 20px 0 60px; }
+  header.hero { background: linear-gradient(135deg, #7cc7f2 0%, #a7dcf7 55%, #fff3a8 100%); border-radius: 22px; padding: 24px 26px; position: relative; overflow: hidden; }
+  header.hero h1 { margin: 0 0 6px; font-size: clamp(25px, 4vw, 38px); }
+  header.hero .sub { margin: 0; font-size: 17px; max-width: 720px; }
+  header.hero .stripe { display: inline-block; background: var(--sun); padding: 3px 12px; border-radius: 8px; font-weight: 700; letter-spacing: .18em; font-size: 13px; margin-bottom: 10px; }
+  header.hero svg.sunny { position: absolute; right: 18px; top: 14px; width: 86px; height: 86px; opacity: .9; }
+  h2 { margin: 0 0 12px; font-size: 26px; }
+  h3 { margin: 0 0 6px; font-size: 20px; }
+  h4 { margin: 14px 0 4px; font-size: 15px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  p, li { line-height: 1.6; }
+  ul, ol { padding-left: 22px; margin: 6px 0; }
+  a { color: #2259b8; }
+  .muted { color: var(--muted); }
+  .section { margin-top: 36px; scroll-margin-top: 62px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; box-shadow: 0 1px 2px rgba(16,24,40,.04); }
+  .card + .card, .topic + .topic { margin-top: 16px; }
+  .grid { display: grid; gap: 14px; }
+  .g2 { grid-template-columns: 1fr 1fr; }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 780px) { .g2, .g3 { grid-template-columns: 1fr; } }
+  nav.pills { position: sticky; top: 0; z-index: 50; background: rgba(245,248,252,.96); backdrop-filter: blur(4px);
+    display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  nav.pills a { text-decoration: none; color: var(--text); border: 1px solid var(--border); background: #fff; border-radius: 999px; padding: 5px 12px; font-size: 14px; }
+  nav.pills a:hover { border-color: var(--accent); background: var(--accent-soft); }
+  nav.pills a.p1 { border-color: #86efac; } nav.pills a.p2 { border-color: #fdba74; } nav.pills a.p3 { border-color: #67e8f9; }
+
+  .part-head { border-radius: 16px; padding: 14px 18px; color: #fff; margin-bottom: 14px; }
+  .part-head.p1 { background: var(--p1); } .part-head.p2 { background: var(--p2); } .part-head.p3 { background: var(--p3); }
+  .part-head h2 { margin: 0; } .part-head p { margin: 4px 0 0; opacity: .95; }
+  .topic { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; scroll-margin-top: 62px; }
+  .topic > .th { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; margin-bottom: 4px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; color: #fff; }
+  .badge.p1 { background: var(--p1); } .badge.p2 { background: var(--p2); } .badge.p3 { background: var(--p3); }
+  .lessons { font-size: 13px; color: var(--muted); }
+  .key { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 12px; padding: 10px 14px; margin: 10px 0; }
+  .key b { color: #92400e; }
+  .say { background: #eef6ff; border-left: 4px solid var(--accent); border-radius: 8px; padding: 8px 12px; margin: 8px 0; }
+  .say::before { content: "💬 "; }
+  .err { background: var(--bad-bg); border-left: 4px solid var(--bad); border-radius: 8px; padding: 8px 12px; margin: 8px 0; }
+  .err li { margin: 2px 0; }
+  .math, .m { font-family: "Cambria Math", "Times New Roman", "PT Serif", Georgia, serif; font-size: 1.12em; white-space: nowrap; }
+  var { font-style: italic; font-family: "Cambria Math", "Times New Roman", serif; }
+  details.more { margin-top: 10px; border: 1px dashed var(--border); border-radius: 12px; padding: 8px 12px; background: #fafcff; }
+  details.more summary { cursor: pointer; font-weight: 600; }
+  table.plain { border-collapse: collapse; width: 100%; font-size: 15px; }
+  table.plain th, table.plain td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; vertical-align: top; }
+  table.plain th { background: #f1f5fb; }
+
+  /* симуляции */
+  .sim { margin-top: 14px; border: 2px solid #bfdbfe; background: #f8fbff; border-radius: 14px; padding: 14px 16px; }
+  .sim > .st { font-weight: 700; color: #1d4ed8; margin-bottom: 8px; }
+  .sim > .st::before { content: "🧪 "; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+  .controls label { font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
+  input[type=number], input[type=text], select { font: inherit; padding: 6px 8px; border: 1px solid var(--border); border-radius: 9px; background: #fff; }
+  input[type=number] { width: 80px; }
+  input.ans { width: 90px; font-size: 18px; text-align: center; }
+  input[type=range] { width: 150px; }
+  button.b { border: 1px solid var(--border); border-radius: 11px; padding: 7px 13px; background: #fff; cursor: pointer; font: inherit; font-weight: 600; }
+  button.b:hover { border-color: var(--accent); }
+  button.b.pr { color: #fff; background: var(--accent); border-color: var(--accent); }
+  button.b.sm { padding: 4px 9px; font-size: 14px; }
+  button.b:disabled { opacity: .4; cursor: default; }
+  .seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--border); border-radius: 11px; overflow: hidden; }
+  .seg button { border: 0; border-right: 1px solid var(--border); background: #fff; padding: 7px 12px; font: inherit; cursor: pointer; }
+  .seg button:last-child { border-right: 0; }
+  .seg button.on { background: var(--accent); color: #fff; }
+  .out { margin-top: 10px; font-size: 18px; line-height: 1.7; }
+  .fb { margin-top: 8px; padding: 8px 12px; border-radius: 10px; display: none; }
+  .fb.ok { display: block; background: var(--ok-bg); color: var(--ok); }
+  .fb.bad { display: block; background: var(--bad-bg); color: var(--bad); }
+  .stage { background: #fff; border: 1px dashed var(--border); border-radius: 12px; margin-top: 10px; padding: 10px; overflow-x: auto; }
+  svg text { font-family: system-ui, sans-serif; }
+  .score { font-weight: 700; }
+
+  /* разрядный конструктор */
+  .pv { display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-start; }
+  .pv .col { flex: 1 1 200px; border: 1px solid var(--border); border-radius: 12px; padding: 8px; background: #fff; min-height: 150px; }
+  .pv .col h5 { margin: 0 0 6px; font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
+  .pv .items { display: flex; flex-wrap: wrap; gap: 4px; align-items: flex-end; }
+  .hund { width: 50px; height: 50px; background: repeating-linear-gradient(0deg, #93c5fd 0 4px, #2563eb 4px 5px), #93c5fd; border: 1px solid #1d4ed8; border-radius: 2px;
+    background-image: linear-gradient(#1d4ed855 1px, transparent 1px), linear-gradient(90deg, #1d4ed855 1px, transparent 1px); background-size: 5px 5px; background-color: #93c5fd; }
+  .ten { width: 6px; height: 50px; background-color: #fdba74; border: 1px solid #c2410c; background-image: linear-gradient(#c2410c66 1px, transparent 1px); background-size: 5px 5px; }
+  .one { width: 9px; height: 9px; background: #86efac; border: 1px solid #15803d; }
+  .flash { animation: fl .7s; }
+  @keyframes fl { 0% { background: #fde68a; } 100% { background: #fff; } }
+
+  /* столбик */
+  .colcalc { font-family: "Courier New", monospace; font-size: 30px; line-height: 1.25; display: inline-block; margin: 6px 0; }
+  .colcalc .row { display: flex; justify-content: flex-end; }
+  .colcalc .c { width: 30px; text-align: center; position: relative; }
+  .colcalc .carry { font-size: 15px; color: var(--bad); height: 18px; line-height: 18px; }
+  .colcalc .line { border-top: 3px solid var(--text); }
+  .colcalc .cur { background: #fef08a; border-radius: 4px; }
+  .colcalc .dot { color: var(--bad); font-size: 22px; }
+  .colcalc .sign { width: 30px; text-align: center; }
+
+  /* таблица умножения */
+  table.mt { border-collapse: collapse; margin-top: 10px; }
+  table.mt td, table.mt th { width: 34px; height: 30px; text-align: center; border: 1px solid #e2e8f0; font-size: 14px; }
+  table.mt th { background: #f1f5f9; }
+  table.mt td.k0 { background: #fff; } table.mt td.k1 { background: #fee2e2; } table.mt td.k2 { background: #fef9c3; } table.mt td.k3 { background: #bbf7d0; } table.mt td.k4 { background: #4ade80; }
+  table.mt td.hl { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .bigq { font-size: 34px; font-weight: 700; margin: 8px 0; font-family: "Cambria Math", "Times New Roman", serif; }
+
+  /* часы */
+  .clockwrap { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+
+  /* печать */
+  #sheet { display: none; }
+  @media print {
+    body { background: #fff; }
+    body > *:not(#sheet) { display: none !important; }
+    #sheet { display: block !important; font-size: 15px; }
+    #sheet .pg { page-break-after: always; }
+    #sheet ol { columns: 2; column-gap: 40px; }
+    #sheet li { margin: 10px 0; break-inside: avoid; }
+  }
+  .tasklist li { margin: 6px 0; }
+  .tasklist .tans { width: 80px; }
+  select { max-width: 100%; }
+  @media (max-width: 600px) { .m, .math { white-space: normal; } .container { width: calc(100% - 16px); } .topic, .card { padding: 14px 12px; } .sim { padding: 12px 10px; } .colcalc { font-size: 26px; } }
+  footer { margin-top: 40px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="hero">
+  <svg class="sunny" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#facc15" stroke-width="7" stroke-linecap="round"><line x1="50" y1="4" x2="50" y2="16"/><line x1="50" y1="84" x2="50" y2="96"/><line x1="4" y1="50" x2="16" y2="50"/><line x1="84" y1="50" x2="96" y2="50"/><line x1="17" y1="17" x2="26" y2="26"/><line x1="74" y1="74" x2="83" y2="83"/><line x1="17" y1="83" x2="26" y2="74"/><line x1="74" y1="26" x2="83" y2="17"/></g><circle cx="50" cy="50" r="26" fill="#fde047"/><path d="M50 50 m0 -4 a4 4 0 1 1 -4 4 a8 8 0 0 1 8 -8 a12 12 0 0 1 12 12 a16 16 0 0 1 -16 16" fill="none" stroke="#eab308" stroke-width="3.5"/></svg>
+  <div class="stripe">УЧУСЬ УЧИТЬСЯ</div>
+  <h1>Математика, 2 класс: пособие для родителя</h1>
+  <p class="sub">По учебнику Л. Г. Петерсон «Математика. 2 класс» (части 1–3, «Учусь учиться»). Что ребёнок должен понять в каждой теме, как это объяснить, где он ошибётся, и интерактивные модели, на которых всё видно руками.</p>
+</header>
+
+<nav class="pills">
+  <a href="#how">Как заниматься</a>
+  <a href="#map">Карта года</a>
+  <a class="p1" href="#part1">Часть 1</a>
+  <a class="p2" href="#part2">Часть 2</a>
+  <a class="p3" href="#part3">Часть 3</a>
+  <a href="#tasks">Текстовые задачи</a>
+  <a href="#drill">Тренажёр и печать</a>
+</nav>
+
+<!-- ============ КАК ЗАНИМАТЬСЯ ============ -->
+<section class="section" id="how">
+  <h2>Как устроен курс и как заниматься дома</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Логика Петерсон: ребёнок «открывает» правило сам</h3>
+      <p>Курс построен на <b>деятельностном методе</b>. Почти каждый новый урок (в планах он помечен «ОНЗ», открытие нового знания) идёт по одной схеме:</p>
+      <ol>
+        <li><b>Повторяем</b> то, что понадобится.</li>
+        <li><b>Пробуем</b> задание, которое старым способом не решается.</li>
+        <li><b>Замечаем затруднение</b>: «не могу, потому что не знаю…».</li>
+        <li><b>Придумываем способ</b> и проверяем его на модели (палочки, отрезки, клетки).</li>
+        <li><b>Формулируем правило</b> и сверяем с учебником.</li>
+        <li><b>Тренируемся</b> и <b>проверяем себя</b> по образцу.</li>
+      </ol>
+      <p>Дома полезно повторять ту же логику. Если ребёнок застрял, не говорите ответ. Верните его на шаг 3: «Что именно ты не знаешь? Что тебе нужно, чтобы это узнать?»</p>
+    </div>
+    <div class="card">
+      <h3>Практические правила</h3>
+      <ul>
+        <li><b>15–20 минут</b> каждый день полезнее, чем час в воскресенье.</li>
+        <li><b>Сначала модель, потом запись.</b> Пока ребёнок не может показать пример на палочках или на рисунке, правило выучено наизусть, а не понято.</li>
+        <li><b>Проговаривание.</b> Петерсон требует комментировать решение («неизвестно уменьшаемое; чтобы найти уменьшаемое, надо…»). Это не формальность: так ребёнок замечает собственную ошибку.</li>
+        <li><b>Ошибка — это информация.</b> Спрашивайте «как ты считал?», а не «почему неправильно?». Чаще всего ошибка систематическая, и её видно по способу.</li>
+        <li><b>Таблица умножения</b> (часть 3) учится понемногу и на смысле: 7·8 можно получить из 7·4, а не только вспомнить.</li>
+        <li>Задачи со звёздочкой — не обязательные. Если ребёнку интересно, это лучшие задачи учебника.</li>
+      </ul>
+      <div class="say">Хороший вопрос родителя: «Покажи, как ты это понял, на рисунке». Плохой: «Ну это же просто!»</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Как пользоваться этим пособием</h3>
+    <p>Темы идут в порядке учебника и сгруппированы по трём частям. В каждой теме: <b>суть</b> (что должен понять ребёнок), <b>как объяснить</b>, <b>типичные ошибки</b> и, где нужно, <b>🧪 модель</b>. Модели можно крутить вместе с ребёнком на планшете или компьютере. В конце есть генератор текстовых задач, смешанный тренажёр и печать листа с примерами.</p>
+    <p class="muted">Нумерация уроков взята из типового календарно-тематического плана (136 часов, 4 урока в неделю). В вашей школе даты могут сдвигаться на 1–2 недели, порядок тем тот же.</p>
+  </div>
+</section>
+
+<!-- ============ КАРТА ГОДА ============ -->
+<section class="section" id="map">
+  <h2>Карта года</h2>
+  <div class="grid g3">
+    <div class="card"><span class="badge p1">Часть 1 · сентябрь–ноябрь</span>
+      <ul>
+        <li><a href="#t-two">Двузначные числа: столбик, переход через десяток</a></li>
+        <li><a href="#t-hund">Сотня. Трёхзначные числа</a></li>
+        <li><a href="#t-three">Сложение и вычитание трёхзначных</a></li>
+        <li><a href="#t-len">Метр и единицы длины</a></li>
+        <li><a href="#t-oper">Операции и обратные операции</a></li>
+        <li><a href="#t-lines">Прямая, луч, отрезок</a></li>
+        <li><a href="#t-algo">Программа действий. Алгоритм</a></li>
+      </ul>
+    </div>
+    <div class="card"><span class="badge p2">Часть 2 · декабрь–начало марта</span>
+      <ul>
+        <li><a href="#t-expr">Выражения и порядок действий</a></li>
+        <li><a href="#t-angle">Периметр. Угол. Прямоугольник</a></li>
+        <li><a href="#t-addprop">Свойства сложения и вычитания</a></li>
+        <li><a href="#t-area">Площадь. Единицы площади</a></li>
+        <li><a href="#t-mult">Умножение, ×0 и ×1</a></li>
+        <li><a href="#t-div">Деление. Связь с умножением</a></li>
+        <li><a href="#t-eq">Уравнения</a></li>
+        <li><a href="#t-tab234">Таблица умножения на 2, 3, 4</a></li>
+      </ul>
+    </div>
+    <div class="card"><span class="badge p3">Часть 3 · март–май</span>
+      <ul>
+        <li><a href="#t-tab">Таблица умножения на 5–9</a></li>
+        <li><a href="#t-times">Увеличить в… раз. Кратное сравнение</a></li>
+        <li><a href="#t-circle">Окружность и круг</a></li>
+        <li><a href="#t-thousand">Тысяча. Объём</a></li>
+        <li><a href="#t-round">×10, ×100, круглые числа</a></li>
+        <li><a href="#t-distr">Умножение и деление суммы на число</a></li>
+        <li><a href="#t-guess">Деление подбором частного</a></li>
+        <li><a href="#t-rem">Деление с остатком</a></li>
+        <li><a href="#t-mmkm">Миллиметр, километр</a></li>
+        <li><a href="#t-time">Время по часам</a></li>
+        <li><a href="#t-tree">Дерево возможностей</a></li>
+      </ul>
+    </div>
+  </div>
+  <details class="more"><summary>Что ребёнок должен уметь к концу 2 класса (итоговые требования)</summary>
+    <ul>
+      <li>Читать, записывать, сравнивать числа до 1000, раскладывать на сотни, десятки, единицы.</li>
+      <li>Складывать и вычитать двузначные и трёхзначные числа устно (простые случаи) и в столбик.</li>
+      <li>Знать таблицу умножения и деления наизусть; называть компоненты (множитель, произведение, делимое, делитель, частное).</li>
+      <li>Умножать и делить на 10 и 100, умножать и делить круглые числа (40·3, 120:4); делить с остатком и проверять.</li>
+      <li>Находить значение выражения в 3–4 действия со скобками и без, расставляя порядок действий.</li>
+      <li>Решать уравнения вида <span class="m">x + 5 = 12</span>, <span class="m">a · x = b</span>, <span class="m">x : a = b</span> с комментированием.</li>
+      <li>Решать задачи на смысл умножения и деления, «в … раз больше/меньше», «во сколько раз», составные задачи в 2–3 действия.</li>
+      <li>Строить отрезок, луч, прямую, угол, прямоугольник, окружность; находить периметр и площадь прямоугольника, объём параллелепипеда.</li>
+      <li>Переводить единицы длины (мм, см, дм, м, км), площади, объёма; определять время по часам.</li>
+      <li>Выполнять алгоритм по блок-схеме, строить дерево возможностей, судить о верности высказываний.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- ============ ЧАСТЬ 1 ============ -->
+<section class="section" id="part1">
+  <div class="part-head p1"><h2>Часть 1. Числа до 1000, сложение и вычитание</h2><p>Уроки 1–41, сентябрь–ноябрь. Главное: понять разряды. Всё остальное (столбик, сравнение, устный счёт) держится на идее «10 единиц = 1 десяток, 10 десятков = 1 сотня».</p></div>
+
+  <article class="topic" id="t-two">
+    <div class="th"><span class="badge p1">Часть 1</span><h3>Двузначные числа: столбик и переход через десяток</h3><span class="lessons">уроки 1–18</span></div>
+    <div class="grid g2">
+      <div>
+        <h4>Суть</h4>
+        <p>Числа складывают <b>поразрядно</b>: единицы с единицами, десятки с десятками. Если единиц набралось 10 и больше, из них «собирают» новый десяток и переносят его в разряд десятков. При вычитании, если единиц не хватает, один десяток «разбивают» на 10 единиц.</p>
+        <div class="key"><b>Правило столбика.</b> Пишу единицы под единицами, десятки под десятками. Считаю <b>справа налево</b>, начиная с единиц. Если получилось 10 и больше, пишу единицы, а десяток запоминаю (ставлю точку над следующим разрядом).</div>
+        <h4>Как объяснить</h4>
+        <p>Палочки и пучки по 10 (или модель ниже). Пример <span class="m">27 + 35</span>: 7 и 5 единиц дают 12 палочек. Из них собираем пучок, остаётся 2 палочки. Пучков было 2 + 3 и ещё новый, итого 6. Ответ 62. Только после этого показывайте запись в столбик: точка над десятками — это и есть «новый пучок».</p>
+        <p>Отдельные уроки у Петерсон: «получаются круглые числа» (<span class="m">26 + 14 = 40</span>), «вычитание из круглых» (<span class="m">40 − 24</span>: занимаем десяток у нуля), «натуральный ряд».</p>
+      </div>
+      <div>
+        <h4>Типичные ошибки</h4>
+        <div class="err"><ul>
+          <li><span class="m">27 + 35 = 512</span>: записал 12 целиком, не перенёс десяток.</li>
+          <li><span class="m">27 + 35 = 52</span>: забыл добавить запомненный десяток.</li>
+          <li><span class="m">52 − 27 = 35</span>: вычел меньшее из большего в разряде (7 − 2 вместо 12 − 7).</li>
+          <li><span class="m">40 − 24 = 24</span>: «из нуля нельзя, значит пишу 4».</li>
+          <li>Начинает считать слева, с десятков.</li>
+        </ul></div>
+        <h4>Устные приёмы (уроки 12, 14)</h4>
+        <p>Удобно раскладывать второе число: <span class="m">38 + 25 = 38 + 2 + 23 = 63</span> («дополняю до круглого») или <span class="m">38 + 25 = 30 + 20 + 8 + 5</span>. Вычитание: <span class="m">63 − 25 = 63 − 3 − 22 = 38</span>.</p>
+        <div class="say">«Сколько единиц всего? Хватит на новый десяток? Сколько останется?»</div>
+      </div>
+    </div>
+
+    <div class="sim" id="sim-col">
+      <div class="st">Модель «Столбик по шагам» (двузначные и трёхзначные числа)</div>
+      <div class="controls">
+        <label><input type="number" id="col-a" value="27" min="0" max="999"></label>
+        <div class="seg" id="col-op"><button data-v="+" class="on">+</button><button data-v="−">−</button></div>
+        <label><input type="number" id="col-b" value="35" min="0" max="999"></label>
+        <button class="b" id="col-rand">Случайный пример</button>
+        <button class="b pr" id="col-step">Следующий шаг ▶</button>
+        <button class="b" id="col-reset">Сначала</button>
+      </div>
+      <div class="grid g2" style="margin-top:6px">
+        <div class="stage" style="text-align:center"><div class="colcalc" id="col-view"></div></div>
+        <div class="stage"><div id="col-say" style="font-size:17px;line-height:1.6"></div></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-hund">
+    <div class="th"><span class="badge p1">Часть 1</span><h3>Сотня. Трёхзначные числа. Сравнение</h3><span class="lessons">уроки 19, 22–25</span></div>
+    <div class="grid g2">
+      <div>
+        <h4>Суть</h4>
+        <p>10 десятков образуют новую единицу счёта, <b>сотню</b>. Трёхзначное число — это сотни, десятки и единицы: <span class="m">347 = 300 + 40 + 7</span>. Место цифры определяет её значение: в числе 444 три четвёрки значат 400, 40 и 4.</p>
+        <p>Особые уроки: числа с нулём (<span class="m">204</span>: «сотни есть, десятков нет») и <span class="m">240</span> («единиц нет»). Ноль в записи — это не «ничего не писать», а «держатель места».</p>
+        <div class="key"><b>Сравнение.</b> Сравниваю сначала сотни; если равны, то десятки; если и они равны, то единицы. Больше то число, у которого больше <b>старший</b> различающийся разряд.</div>
+      </div>
+      <div>
+        <h4>Типичные ошибки</h4>
+        <div class="err"><ul>
+          <li>«Двести четыре» записывает как <span class="m">2004</span> или <span class="m">24</span>.</li>
+          <li>Считает, что <span class="m">198 &lt; 89</span> «потому что 8 &lt; 9» (сравнивает последние цифры).</li>
+          <li>Путает «сколько десятков в числе» (в 347 их 34) и «цифра десятков» (4).</li>
+        </ul></div>
+        <div class="say">«Сколько всего десятков в числе 347?» Ответ 34: это три сотни (30 десятков) и ещё 4 десятка. Этот вопрос Петерсон любит, и он хорошо проверяет понимание.</div>
+      </div>
+    </div>
+    <div class="sim" id="sim-pv">
+      <div class="st">Модель «Сотни, десятки, единицы»</div>
+      <p class="muted" style="margin:0 0 6px">Добавляйте и убирайте единицы, десятки и сотни. Когда в разряде набирается 10, они сами склеиваются в одну единицу старшего разряда. «Разбить» сотню или десяток можно кнопкой ✂.</p>
+      <div class="controls">
+        <label>Собрать число: <input type="number" id="pv-target" value="204" min="0" max="999"></label>
+        <button class="b" id="pv-set">Показать</button>
+        <button class="b" id="pv-quiz">Загадать число ребёнку</button>
+        <button class="b" id="pv-clear">Очистить</button>
+      </div>
+      <div class="pv" style="margin-top:10px">
+        <div class="col" id="pv-h"><h5>Сотни <span><button class="b sm" data-pv="h-">−</button> <button class="b sm" data-pv="h+">+</button> <button class="b sm" data-pv="hx" title="разбить сотню на 10 десятков">✂</button></span></h5><div class="items"></div></div>
+        <div class="col" id="pv-t"><h5>Десятки <span><button class="b sm" data-pv="t-">−</button> <button class="b sm" data-pv="t+">+</button> <button class="b sm" data-pv="tx" title="разбить десяток на 10 единиц">✂</button></span></h5><div class="items"></div></div>
+        <div class="col" id="pv-o"><h5>Единицы <span><button class="b sm" data-pv="o-">−</button> <button class="b sm" data-pv="o+">+</button></span></h5><div class="items"></div></div>
+      </div>
+      <div class="out" id="pv-out"></div>
+      <div class="fb" id="pv-fb"></div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-three">
+    <div class="th"><span class="badge p1">Часть 1</span><h3>Сложение и вычитание трёхзначных чисел</h3><span class="lessons">уроки 27–34</span></div>
+    <p>Тот же столбик, только на один разряд больше. Петерсон разбирает случаи по нарастанию: без перехода (<span class="m">204 + 138</span>), с переходом в одном разряде (<span class="m">176 + 145</span> — переход дважды), сложение трёх чисел (<span class="m">163 + 45 + 308</span>), вычитание с заёмом (<span class="m">231 − 145</span>) и самое трудное: вычитание из числа с нулями (<span class="m">300 − 156</span>).</p>
+    <div class="grid g2">
+      <div class="key"><b>300 − 156.</b> Единиц нет, десятков нет. Беру 1 сотню и разбиваю на 10 десятков; один из этих десятков разбиваю на 10 единиц. Стало: 2 сотни, 9 десятков, 10 единиц. Теперь 10 − 6 = 4, 9 − 5 = 4, 2 − 1 = 1. Ответ 144.</div>
+      <div class="err"><ul>
+        <li>При <span class="m">163 + 45</span> подписывает 45 под сотнями и десятками («выравнивает влево»).</li>
+        <li>В <span class="m">300 − 156</span> занимает сотню, но превращает её сразу в «10 единиц» и забывает про десятки, ответ 154.</li>
+      </ul></div>
+    </div>
+    <p>Используйте модель <a href="#sim-col">«Столбик по шагам»</a> выше: она работает и с трёхзначными числами. Проверка вычитания — сложением: <span class="m">144 + 156 = 300</span>.</p>
+  </article>
+
+  <article class="topic" id="t-len">
+    <div class="th"><span class="badge p1">Часть 1</span><h3>Метр. Действия с единицами длины</h3><span class="lessons">уроки 20–21</span></div>
+    <div class="grid g2">
+      <div>
+        <p><b>1 м = 10 дм = 100 см</b>, <b>1 дм = 10 см</b>. Сантиметр и дециметр ребёнок знает с первого класса, метр вводится вместе с сотней: «метр — это сотня сантиметров».</p>
+        <p>Действия с величинами: <span class="m">3 м 20 см + 45 см = 3 м 65 см</span>; <span class="m">2 м − 30 см = 1 м 70 см</span> (разменяли метр на 100 см). Это то же самое, что заём в столбике.</p>
+      </div>
+      <div>
+        <div class="say">Измерьте дома рулеткой рост, длину стола, ширину двери. Запишите в см, потом в «м и см». Сравните, что больше: 1 м 5 см или 120 см?</div>
+        <div class="err"><ul><li>«1 м 5 см = 15 см». Помогает правило: переводи всё в самые мелкие единицы.</li></ul></div>
+      </div>
+    </div>
+    <p>Тренажёр перевода единиц длины (включая мм и км из третьей части) — в теме <a href="#t-mmkm">«Миллиметр, километр»</a>.</p>
+  </article>
+
+  <article class="topic" id="t-oper">
+    <div class="th"><span class="badge p1">Часть 1</span><h3>Операции и обратные операции</h3><span class="lessons">уроки 37–38</span></div>
+    <div class="grid g2">
+      <div>
+        <h4>Суть</h4>
+        <p>Петерсон вводит общее понятие: есть <b>объект</b> (число, фигура, предмет), <b>операция</b> (что с ним делают) и <b>результат</b>. Например, число 8, операция «прибавить 5», результат 13. <b>Обратная операция</b> возвращает к исходному объекту: «вычесть 5».</p>
+        <p>Это первый подход к уравнениям и к связи действий: сложение и вычитание обратны друг другу, позже умножение и деление тоже.</p>
+      </div>
+      <div>
+        <h4>Примеры из жизни</h4>
+        <ul><li>Открыть дверь ↔ закрыть дверь.</li><li>Надеть ботинок ↔ снять ботинок. А если надели носок и ботинок, снимать надо в обратном порядке: сначала ботинок!</li><li>Покрасить забор — у этой операции «обратной» нет (по крайней мере, быстрой).</li></ul>
+        <div class="say">«Машина прибавила 7 и выдала 15. Какое число в неё положили?» — классическая задача, тут же видна обратная операция.</div>
+      </div>
+    </div>
+    <div class="sim" id="sim-op">
+      <div class="st">Модель «Числовая машина» и обратный ход</div>
+      <div class="controls">
+        <label>Вход: <input type="number" id="op-in" value="8"></label>
+        <span id="op-chain"></span>
+        <button class="b sm" id="op-add">+ операция</button>
+        <button class="b sm" id="op-del">− операция</button>
+      </div>
+      <div class="stage"><svg id="op-svg" width="100%" height="120" viewBox="0 0 760 120"></svg></div>
+      <div class="controls" style="margin-top:8px">
+        <button class="b" id="op-game">Игра: угадай вход по выходу</button>
+        <span id="op-q"></span><input class="ans" id="op-ans" style="display:none"><button class="b pr" id="op-check" style="display:none">Проверить</button>
+      </div>
+      <div class="fb" id="op-fb"></div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-lines">
+    <div class="th"><span class="badge p1">Часть 1</span><h3>Точка, прямая, луч, отрезок. Параллельные прямые</h3><span class="lessons">уроки 3–4, 39</span></div>
+    <div class="grid g3">
+      <div class="card"><svg viewBox="0 0 220 60" width="100%"><line x1="0" y1="30" x2="220" y2="30" stroke="#2563eb" stroke-width="3"/><circle cx="70" cy="30" r="4"/><circle cx="150" cy="30" r="4"/><text x="64" y="20">A</text><text x="144" y="20">B</text></svg><b>Прямая AB</b>: не имеет концов, продолжается в обе стороны бесконечно. Нарисовать можно только её часть.</div>
+      <div class="card"><svg viewBox="0 0 220 60" width="100%"><line x1="40" y1="30" x2="220" y2="30" stroke="#ea580c" stroke-width="3"/><circle cx="40" cy="30" r="5"/><circle cx="130" cy="30" r="4"/><text x="34" y="20">O</text><text x="124" y="20">K</text></svg><b>Луч OK</b>: есть начало O, в другую сторону бесконечен. Первой пишется буква начала.</div>
+      <div class="card"><svg viewBox="0 0 220 60" width="100%"><line x1="40" y1="30" x2="180" y2="30" stroke="#16a34a" stroke-width="3"/><circle cx="40" cy="30" r="5"/><circle cx="180" cy="30" r="5"/><text x="34" y="20">C</text><text x="174" y="20">D</text></svg><b>Отрезок CD</b>: два конца, имеет длину, его можно измерить линейкой.</div>
+    </div>
+    <p>Через одну точку можно провести сколько угодно прямых, через две — ровно одну. <b>Параллельные прямые</b> не пересекаются, сколько их ни продолжай (рельсы, линейки тетради).</p>
+    <div class="err"><ul><li>Считает, что прямая «короче», если её нарисовали короче. Спросите: «Можно ли измерить длину прямой?»</li><li>Путает луч OK и луч KO: это разные лучи.</li></ul></div>
+  </article>
+
+  <article class="topic" id="t-algo">
+    <div class="th"><span class="badge p1">Часть 1</span><h3>Программа действий. Алгоритм. Цепочки</h3><span class="lessons">уроки 1–2, 40; продолжение в части 2: «программа с вопросами»</span></div>
+    <div class="grid g2">
+      <div>
+        <p><b>Алгоритм</b> — точное описание шагов, которое приводит к результату: рецепт, инструкция к конструктору, правило столбика. Петерсон рисует алгоритм <b>блок-схемой</b>: овал — начало и конец, прямоугольник — действие, ромб — вопрос «да/нет» (появляется в части 2).</p>
+        <p><b>Цепочки</b>: последовательности по правилу (2, 5, 8, 11, …). Нужно найти правило и продолжить. Это начальная алгебра: ребёнок ищет закономерность.</p>
+      </div>
+      <div>
+        <div class="say">Составьте вместе алгоритм «как почистить зубы» или «как перейти дорогу». Потом выполните его буквально, как робот. Ребёнок быстро обнаружит пропущенные шаги («ты не сказал открыть тюбик!»). Это весело и очень полезно.</div>
+        <p>Видеть разветвление «да/нет» хорошо на алгоритме столбика: «Сумма единиц больше 9? Да → пишу единицы, десяток запоминаю. Нет → пишу сумму».</p>
+      </div>
+    </div>
+    <div class="sim" id="sim-chain">
+      <div class="st">Тренажёр «Продолжи цепочку»</div>
+      <div class="out" id="ch-q"></div>
+      <div class="controls"><input class="ans" id="ch-ans"><button class="b pr" id="ch-check">Проверить</button><button class="b" id="ch-next">Новая цепочка</button><span class="score" id="ch-score"></span></div>
+      <div class="fb" id="ch-fb"></div>
+    </div>
+  </article>
+</section>
+
+<!-- ============ ЧАСТЬ 2 ============ -->
+<section class="section" id="part2">
+  <div class="part-head p2"><h2>Часть 2. Выражения, площадь, умножение и деление</h2><p>Уроки 42–89, декабрь–начало марта. Самый плотный блок года: появляется умножение, деление и уравнения. Здесь важнее всего <b>смысл</b> действий, а не скорость.</p></div>
+
+  <article class="topic" id="t-expr">
+    <div class="th"><span class="badge p2">Часть 2</span><h3>Выражения. Порядок действий. Программа с вопросами</h3><span class="lessons">уроки 43–46, 88</span></div>
+    <div class="grid g2">
+      <div>
+        <p><b>Выражение</b> — запись из чисел (или букв), знаков действий и скобок: <span class="m">48 − (12 + 6)</span>. Его <b>значение</b> — число, которое получится. Буквенное выражение <span class="m">a + 7</span> — «шаблон»: при a = 3 значение 10.</p>
+        <div class="key"><b>Порядок действий (к концу года):</b><br>1) сначала действия в скобках;<br>2) потом умножение и деление по порядку слева направо;<br>3) потом сложение и вычитание по порядку слева направо.<br>Номера действий ставим <b>над знаками</b> до того, как считать.</div>
+        <p>В части 2 сначала разбирают выражения только со сложением и вычитанием (без скобок — строго слева направо), а умножение и деление добавляются в уроке 88.</p>
+      </div>
+      <div>
+        <div class="err"><ul>
+          <li><span class="m">20 − 5 + 3 = 12</span>: сначала сложил 5 + 3. Слева направо даёт 18.</li>
+          <li><span class="m">2 + 3 · 4 = 20</span>: умножение надо было сделать первым, верно 14.</li>
+          <li>Считает в уме сразу всё и теряет промежуточный результат. Пусть пишет каждое действие отдельно.</li>
+        </ul></div>
+        <div class="say">«Какое действие последнее?» — главный вопрос при чтении выражения. По нему же выражение и называют: <span class="m">48 − (12 + 6)</span> — это <i>разность</i> числа 48 и суммы чисел 12 и 6.</div>
+      </div>
+    </div>
+    <div class="sim" id="sim-order">
+      <div class="st">Тренажёр «Расставь порядок действий»</div>
+      <p class="muted" style="margin:0">Нажимайте на знаки действий в том порядке, в каком их нужно выполнять. Над знаком появится номер, а внизу — вычисление.</p>
+      <div class="controls" style="margin-top:6px">
+        <div class="seg" id="ord-lvl"><button data-v="1" class="on">+ и −</button><button data-v="2">+ − и скобки</button><button data-v="3">все действия</button></div>
+        <button class="b" id="ord-new">Новый пример</button><span class="score" id="ord-score"></span>
+      </div>
+      <div class="stage" style="font-size:30px;text-align:center;font-family:'Cambria Math','Times New Roman',serif" id="ord-expr"></div>
+      <div class="out" id="ord-out"></div>
+      <div class="fb" id="ord-fb"></div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-angle">
+    <div class="th"><span class="badge p2">Часть 2</span><h3>Длина ломаной. Периметр. Угол. Прямоугольник и квадрат</h3><span class="lessons">уроки 42, 47, 56, 81</span></div>
+    <div class="grid g2">
+      <div>
+        <p><b>Периметр</b> — сумма длин всех сторон, то есть длина «забора» вокруг фигуры. Длина ломаной — сумма длин её звеньев.</p>
+        <p><b>Угол</b> — две луча из одной точки (вершины). <b>Прямой</b> угол проверяют уголком треугольника или сложенным вдвое листом бумаги. Позже (урок 81): <b>острый</b> меньше прямого, <b>тупой</b> больше.</p>
+        <p><b>Прямоугольник</b> — четырёхугольник, у которого все углы прямые. <b>Квадрат</b> — прямоугольник, у которого все стороны равны. Значит, квадрат тоже прямоугольник!</p>
+      </div>
+      <div>
+        <div class="key"><b>Формулы</b> (в учебнике в буквенном виде): периметр прямоугольника <span class="m">P = (a + b) · 2</span> или <span class="m">a + b + a + b</span>; квадрата <span class="m">P = a · 4</span>.</div>
+        <div class="err"><ul><li>Складывает только две стороны прямоугольника.</li><li>«Квадрат — не прямоугольник»: обсудите, какие свойства у квадрата есть от прямоугольника.</li><li>Путает периметр и площадь. Помогает образ: периметр — это забор (метры), площадь — это газон (квадратные метры).</li></ul></div>
+      </div>
+    </div>
+    <p>Периметр и площадь вместе показывает модель <a href="#sim-grid">«Клетчатое поле»</a> в теме «Площадь».</p>
+  </article>
+
+  <article class="topic" id="t-addprop">
+    <div class="th"><span class="badge p2">Часть 2</span><h3>Свойства сложения. Вычитание суммы из числа и числа из суммы</h3><span class="lessons">уроки 50–55</span></div>
+    <table class="plain">
+      <tr><th>Свойство</th><th>Буквами</th><th>Зачем ребёнку</th></tr>
+      <tr><td>Переместительное</td><td class="m">a + b = b + a</td><td><span class="m">3 + 48</span> удобнее считать как <span class="m">48 + 3</span></td></tr>
+      <tr><td>Сочетательное</td><td class="m">(a + b) + c = a + (b + c)</td><td><span class="m">27 + 15 + 5 = 27 + 20</span></td></tr>
+      <tr><td>Вычитание суммы из числа</td><td class="m">a − (b + c) = a − b − c</td><td><span class="m">74 − (24 + 9) = 50 − 9 = 41</span></td></tr>
+      <tr><td>Вычитание числа из суммы</td><td class="m">(a + b) − c = (a − c) + b</td><td><span class="m">(40 + 17) − 7 = 40 + 10 = 50</span></td></tr>
+    </table>
+    <p>Свойства «открывают» на предметах: из корзины, где 5 яблок и 3 груши, убрали 2 яблока. Неважно, считать ли сначала всё вместе, а потом убирать, или сразу убрать яблоки из яблок. Задача ребёнка — увидеть, <b>какой путь короче</b>, а не применять свойство всегда.</p>
+    <div class="say">«Посчитай двумя способами. Какой был проще?» — это и есть цель темы.</div>
+  </article>
+
+  <article class="topic" id="t-area">
+    <div class="th"><span class="badge p2">Часть 2</span><h3>Площадь. Единицы площади. Площадь прямоугольника. Параллелепипед</h3><span class="lessons">уроки 58–60, 66</span></div>
+    <div class="grid g2">
+      <div>
+        <p><b>Площадь</b> — сколько места занимает фигура на плоскости. Сравнить площади можно наложением, а измерить — мерками: сколько одинаковых квадратиков помещается в фигуре.</p>
+        <p>Единицы: <b>1 см²</b> — квадрат со стороной 1 см (клетка тетради — это ¼ см²!), <b>1 дм²</b>, <b>1 м²</b>. Петерсон показывает, что мерка должна быть одна и та же, иначе сравнивать нечестно.</p>
+        <div class="key"><b>Площадь прямоугольника</b> <span class="m">S = a · b</span>: в одном ряду a квадратиков, рядов b, всего a·b. Формула появляется сразу после умножения: это его лучшая иллюстрация.</div>
+      </div>
+      <div>
+        <p><b>Прямоугольный параллелепипед</b> (урок 60): коробка, у которой все грани — прямоугольники; 6 граней, 12 рёбер, 8 вершин. Куб — параллелепипед с равными рёбрами.</p>
+        <div class="err"><ul><li>Ответ «12 см» вместо «12 см²».</li><li>При подсчёте клеток пропускает или считает дважды. Учите считать <b>рядами</b>.</li><li>Думает, что фигура с большим периметром всегда больше по площади. Модель ниже это опровергает: квадрат 4×4 и прямоугольник 8×2 имеют разный периметр, а площадь одинаковую.</li></ul></div>
+      </div>
+    </div>
+    <div class="sim" id="sim-grid">
+      <div class="st">Модель «Клетчатое поле»: площадь и периметр</div>
+      <div class="controls">
+        <label>Длина a = <input type="range" id="gr-a" min="1" max="12" value="5"> <b id="gr-av">5</b></label>
+        <label>Ширина b = <input type="range" id="gr-b" min="1" max="8" value="3"> <b id="gr-bv">3</b></label>
+        <div class="seg" id="gr-mode"><button data-v="s" class="on">Площадь</button><button data-v="p">Периметр</button></div>
+        <button class="b" id="gr-task">Задание</button>
+      </div>
+      <div class="stage"><svg id="gr-svg" width="100%" viewBox="0 0 520 300"></svg></div>
+      <div class="out" id="gr-out"></div>
+      <div class="controls" id="gr-qrow" style="display:none"><span id="gr-q"></span><input class="ans" id="gr-ans"><button class="b pr" id="gr-check">Проверить</button></div>
+      <div class="fb" id="gr-fb"></div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-mult">
+    <div class="th"><span class="badge p2">Часть 2</span><h3>Умножение. Компоненты. Умножение на 0 и на 1</h3><span class="lessons">уроки 63–69</span></div>
+    <div class="grid g2">
+      <div>
+        <h4>Суть</h4>
+        <p>Умножение — это <b>сложение одинаковых слагаемых</b>, записанное коротко. У Петерсон запись читается так: <span class="m">3 · 4 = 3 + 3 + 3 + 3</span> — «по 3 взять 4 раза». Первый множитель показывает, <b>какое</b> число складываем, второй — <b>сколько раз</b>.</p>
+        <p>Компоненты: <span class="m">3 · 4 = 12</span> — множитель, множитель, произведение. Запись <span class="m">3 · 4</span> тоже называют произведением.</p>
+        <div class="key"><b>Переместительное свойство</b> <span class="m">a · b = b · a</span> видно на прямоугольнике из точек: посчитали по рядам или по столбцам — точек столько же. Это экономит половину таблицы умножения.<br><b>×1 и ×0:</b> <span class="m">a · 1 = a</span> (взяли один раз), <span class="m">a · 0 = 0</span> (не взяли ни разу). Отсюда и <span class="m">1 · a = a</span>, <span class="m">0 · a = 0</span>.</div>
+      </div>
+      <div>
+        <h4>Типичные ошибки</h4>
+        <div class="err"><ul>
+          <li><span class="m">3 · 4 = 7</span>: сложил множители.</li>
+          <li><span class="m">5 · 0 = 5</span>: «умножил на ноль — ничего не изменилось». Спросите: «Сколько конфет у тебя будет, если по 5 конфет взять 0 раз?»</li>
+          <li>Задачу «в 4 вазах по 3 яблока» записывает <span class="m">4 · 3</span>. Ответ тот же, но у Петерсон смысловая запись <span class="m">3 · 4</span>, и учитель может это требовать. Объясняйте без давления: «Что повторяется? 3 яблока. Сколько раз? 4».</li>
+        </ul></div>
+        <div class="say">«Замени сложение умножением: 7 + 7 + 7». И обратно: «Запиши 6 · 3 суммой». Можно ли заменить <span class="m">4 + 4 + 5</span>? (Нет: слагаемые не одинаковые.)</div>
+      </div>
+    </div>
+    <div class="sim" id="sim-mult">
+      <div class="st">Модель «Умножение — это сумма одинаковых слагаемых»</div>
+      <div class="controls">
+        <label>По сколько (a) <input type="range" id="mu-a" min="0" max="10" value="3"> <b id="mu-av">3</b></label>
+        <label>Сколько раз (b) <input type="range" id="mu-b" min="0" max="10" value="4"> <b id="mu-bv">4</b></label>
+        <div class="seg" id="mu-view"><button data-v="g" class="on">Группы</button><button data-v="r">Прямоугольник</button></div>
+        <button class="b" id="mu-rot">Повернуть (a·b = b·a)</button>
+      </div>
+      <div class="stage"><svg id="mu-svg" width="100%" viewBox="0 0 700 260"></svg></div>
+      <div class="out" id="mu-out"></div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-div">
+    <div class="th"><span class="badge p2">Часть 2</span><h3>Деление. Компоненты. Связь умножения и деления. Деление с 0 и 1</h3><span class="lessons">уроки 72–79</span></div>
+    <div class="grid g2">
+      <div>
+        <p><b>Деление</b> — действие, обратное умножению: по произведению и одному множителю находим другой множитель. <span class="m">12 : 3 = 4</span>, потому что <span class="m">4 · 3 = 12</span>. Компоненты: делимое, делитель, частное.</p>
+        <p><b>Два вида деления</b> (урок 78), их важно различать в задачах:</p>
+        <ul>
+          <li><b>На равные части</b>: 12 конфет разложили на 3 тарелки поровну. Сколько на каждой? (знаем число частей)</li>
+          <li><b>По содержанию</b>: 12 конфет разложили по 3 в пакет. Сколько пакетов? (знаем размер части)</li>
+        </ul>
+        <p>В обоих случаях запись одна: <span class="m">12 : 3 = 4</span>.</p>
+      </div>
+      <div>
+        <div class="key"><b>Тройка равенств</b>: из <span class="m">4 · 3 = 12</span> сразу следуют <span class="m">12 : 3 = 4</span> и <span class="m">12 : 4 = 3</span>. Таблицу деления отдельно не учат: её «вытаскивают» из таблицы умножения.<br><b>С 0 и 1:</b> <span class="m">a : 1 = a</span>, <span class="m">a : a = 1</span>, <span class="m">0 : a = 0</span>. <b>На 0 делить нельзя</b>: если бы <span class="m">5 : 0 = ?</span>, то <span class="m">? · 0 = 5</span>, а такого числа нет.</div>
+        <div class="err"><ul><li><span class="m">0 : 5 = 5</span> или <span class="m">5 : 0 = 0</span>.</li><li>Путает делимое и делитель в задаче (<span class="m">3 : 12</span>).</li></ul></div>
+      </div>
+    </div>
+    <div class="sim" id="sim-div">
+      <div class="st">Модель «Раздаём конфеты»</div>
+      <div class="controls">
+        <label>Конфет: <input type="range" id="dv-n" min="0" max="30" value="12"> <b id="dv-nv">12</b></label>
+        <label><span id="dv-klab">Тарелок</span>: <input type="range" id="dv-k" min="1" max="8" value="3"> <b id="dv-kv">3</b></label>
+        <div class="seg" id="dv-mode"><button data-v="eq" class="on">На равные части</button><button data-v="by">По содержанию</button></div>
+        <button class="b pr" id="dv-go">Раздать ▶</button>
+      </div>
+      <div class="stage"><svg id="dv-svg" width="100%" viewBox="0 0 720 230"></svg></div>
+      <div class="out" id="dv-out"></div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-eq">
+    <div class="th"><span class="badge p2">Часть 2</span><h3>Уравнения</h3><span class="lessons">уроки 84, 86; в части 3 — постоянно</span></div>
+    <div class="grid g2">
+      <div>
+        <p><b>Уравнение</b> — равенство с неизвестным числом (буквой). Решить уравнение — найти, при каком значении буквы равенство верное. Петерсон решает уравнения не «переносом», а через <b>правила нахождения компонентов</b>, опираясь на схему «части и целое».</p>
+        <table class="plain">
+          <tr><th>Неизвестно</th><th>Правило</th></tr>
+          <tr><td>слагаемое</td><td>из суммы вычесть известное слагаемое (целое − часть)</td></tr>
+          <tr><td>уменьшаемое</td><td>сложить вычитаемое и разность (часть + часть)</td></tr>
+          <tr><td>вычитаемое</td><td>из уменьшаемого вычесть разность</td></tr>
+          <tr><td>множитель</td><td>произведение разделить на известный множитель</td></tr>
+          <tr><td>делимое</td><td>делитель умножить на частное</td></tr>
+          <tr><td>делитель</td><td>делимое разделить на частное</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="key"><b>Образец комментирования</b> (так требуют на уроке):<br><span class="m">x − 15 = 27</span><br>«Неизвестно уменьшаемое. Чтобы найти уменьшаемое, надо к вычитаемому прибавить разность».<br><span class="m">x = 15 + 27</span>, <span class="m">x = 42</span>.<br>Проверка: <span class="m">42 − 15 = 27</span>, <span class="m">27 = 27</span>.</div>
+        <div class="err"><ul><li><span class="m">x − 15 = 27</span> → <span class="m">x = 27 − 15</span>: действует «по привычке» вычитанием. Лечится схемой: где целое, где части?</li><li>Пропускает проверку. Именно проверка ловит большинство ошибок.</li></ul></div>
+      </div>
+    </div>
+    <div class="sim" id="sim-eq">
+      <div class="st">Тренажёр уравнений со схемой «целое и части»</div>
+      <div class="controls">
+        <div class="seg" id="eq-lvl"><button data-v="1" class="on">+ и −</button><button data-v="2">· и :</button><button data-v="3">все</button></div>
+        <button class="b" id="eq-new">Новое уравнение</button><span class="score" id="eq-score"></span>
+      </div>
+      <div class="bigq" id="eq-q"></div>
+      <div class="stage"><svg id="eq-svg" width="100%" viewBox="0 0 640 130"></svg></div>
+      <div class="controls" style="margin-top:8px"><span>Что неизвестно?</span><select id="eq-what"><option value="">— выбери —</option></select>
+        <span class="m">x =</span><input class="ans" id="eq-ans"><button class="b pr" id="eq-check">Проверить</button><button class="b" id="eq-help">Подсказка</button></div>
+      <div class="fb" id="eq-fb"></div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-tab234">
+    <div class="th"><span class="badge p2">Часть 2</span><h3>Таблица умножения: на 2, на 3, на 4</h3><span class="lessons">уроки 69–70, 80, 85</span></div>
+    <p>Таблицу умножения Петерсон <b>строит</b>, а не выдаёт готовой. Каждый столбик получают из предыдущих фактов: <span class="m">3 · 7</span> = <span class="m">3 · 6 + 3</span>; <span class="m">4 · 7</span> = <span class="m">2 · 7</span> удвоить. Благодаря переместительному свойству новых фактов в каждом столбике всё меньше: на 4 нужно выучить лишь <span class="m">4·4, 4·5, …, 4·9</span>, остальное уже известно.</p>
+    <ul>
+      <li><b>×2</b> — удвоение («столько же и ещё столько же»).</li>
+      <li><b>×3</b> — удвоил и добавил ещё одно.</li>
+      <li><b>×4</b> — удвоил дважды: <span class="m">4 · 8 = 8 → 16 → 32</span>.</li>
+    </ul>
+    <p>Тренажёр с картой выученных фактов — в части 3, тема <a href="#t-tab">«Таблица умножения»</a>. Выберите в нём только 2, 3 и 4.</p>
+  </article>
+</section>
+
+<!-- ============ ЧАСТЬ 3 ============ -->
+<section class="section" id="part3">
+  <div class="part-head p3"><h2>Часть 3. Таблица умножения, кратное сравнение, деление с остатком</h2><p>Уроки 90–136, март–май. Завершается таблица умножения, умножение выходит за пределы таблицы (круглые числа, умножение суммы), появляются тысяча, объём, время и деление с остатком.</p></div>
+
+  <article class="topic" id="t-tab">
+    <div class="th"><span class="badge p3">Часть 3</span><h3>Таблица умножения и деления на 5, 6, 7, 8, 9</h3><span class="lessons">уроки 90, 95, 98, 101</span></div>
+    <div class="grid g2">
+      <div>
+        <p>Хорошая новость: благодаря <span class="m">a·b = b·a</span> после столбиков 2–4 новых фактов осталось немного. На 5 — шесть новых, на 6 — четыре, на 7 — три, на 8 — два, на 9 — один (<span class="m">9·9</span>). Всего в таблице <b>36</b> «настоящих» фактов, остальное зеркальные копии или ×0, ×1, ×10.</p>
+        <h4>Опорные приёмы</h4>
+        <ul>
+          <li><b>×5</b>: половина от ×10. <span class="m">5 · 8 = 80 : 2 = 40</span>. Ответы оканчиваются на 0 или 5.</li>
+          <li><b>×6</b>: ×5 и ещё один раз. <span class="m">6 · 7 = 35 + 7 = 42</span>.</li>
+          <li><b>×9</b>: ×10 минус один раз. <span class="m">9 · 7 = 70 − 7 = 63</span>. Сумма цифр ответа равна 9, а десятков на один меньше, чем второй множитель.</li>
+          <li><b>×8</b>: удвоить три раза. <span class="m">8 · 7 = 14 → 28 → 56</span>.</li>
+          <li><b>×7</b>: ×5 + ×2. <span class="m">7 · 8 = 40 + 16 = 56</span>.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="say">Сложные факты лучше «выводить», а не зубрить: «Ты не помнишь 7·8? А 7·4 помнишь? 28. Удвой». Через неделю такого выведения факт запоминается сам.</div>
+        <div class="err"><ul><li>Частые «соседи-путаники»: <span class="m">6·8 = 48</span> и <span class="m">6·9 = 54</span>, <span class="m">7·8 = 56</span> и <span class="m">7·9 = 63</span>, <span class="m">8·8 = 64</span>.</li><li>Знает <span class="m">7·8</span>, но не узнаёт <span class="m">56 : 7</span>. Тренируйте деление вместе с умножением.</li></ul></div>
+        <p>Цель к маю: отвечать на любой факт быстрее чем за 3 секунды. Тренажёр ниже запоминает, какие факты уже выучены (карта сохраняется в браузере).</p>
+      </div>
+    </div>
+    <div class="sim" id="sim-tab">
+      <div class="st">Тренажёр таблицы умножения с картой знаний</div>
+      <div class="controls">
+        <span>Столбики:</span><span id="tb-sel"></span>
+        <div class="seg" id="tb-kind"><button data-v="m" class="on">×</button><button data-v="d">:</button><button data-v="md">× и :</button></div>
+        <button class="b" id="tb-reset">Сбросить карту</button>
+      </div>
+      <div class="grid g2" style="margin-top:8px">
+        <div>
+          <div class="bigq" id="tb-q"></div>
+          <div class="controls"><input class="ans" id="tb-ans" inputmode="numeric"><button class="b pr" id="tb-check">Ответ</button><span class="score" id="tb-score"></span></div>
+          <div class="fb" id="tb-fb"></div>
+          <p class="muted" style="font-size:14px">Цвет клетки: белая — не было, красная — ошибка, жёлтая — верно, но медленно (больше 5 с) или один раз, светло-зелёная — верно два раза, зелёная — уверенно.</p>
+        </div>
+        <div style="overflow-x:auto"><table class="mt" id="tb-map"></table></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-times">
+    <div class="th"><span class="badge p3">Часть 3</span><h3>Увеличение и уменьшение в несколько раз. Кратное сравнение</h3><span class="lessons">уроки 91–93, 96–97</span></div>
+    <div class="grid g2">
+      <div>
+        <div class="key"><b>Увеличить в 3 раза</b> — умножить на 3 (взять 3 раза по столько).<br><b>Уменьшить в 3 раза</b> — разделить на 3.<br><b>Во сколько раз</b> одно число больше (меньше) другого — большее разделить на меньшее.<br>Сравни: <b>на сколько</b> больше — из большего вычесть меньшее.</div>
+        <p>Это главная «ловушка» конца второго класса: «на» и «в» звучат похоже, а действия разные. Петерсон специально даёт пары задач: «на 3 больше» и «в 3 раза больше».</p>
+      </div>
+      <div>
+        <div class="err"><ul><li>«В 3 раза больше» решает сложением (+3).</li><li>«Во сколько раз 12 больше 4?» отвечает 8 (вычел).</li><li>«У Пети 12, это в 3 раза больше, чем у Васи. Сколько у Васи?» умножает (36), реагируя на слово «больше». Нужно спросить: у кого больше? Значит, у Васи меньше → делим.</li></ul></div>
+        <div class="say">Рисуйте полоски: «В 3 раза больше» — это полоска, в которую короткая укладывается ровно 3 раза.</div>
+      </div>
+    </div>
+    <div class="sim" id="sim-cmp">
+      <div class="st">Модель «На сколько и во сколько раз»</div>
+      <div class="controls">
+        <label>Меньшее <input type="range" id="cp-b" min="1" max="10" value="4"> <b id="cp-bv">4</b></label>
+        <label>Во сколько раз <input type="range" id="cp-k" min="1" max="6" value="3"> <b id="cp-kv">3</b></label>
+        <button class="b" id="cp-task">Задача</button>
+      </div>
+      <div class="stage"><svg id="cp-svg" width="100%" viewBox="0 0 700 150"></svg></div>
+      <div class="out" id="cp-out"></div>
+      <div class="controls" id="cp-qrow" style="display:none"><span id="cp-q" style="flex:1 1 100%"></span><input class="ans" id="cp-ans"><button class="b pr" id="cp-check">Проверить</button></div>
+      <div class="fb" id="cp-fb"></div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-circle">
+    <div class="th"><span class="badge p3">Часть 3</span><h3>Окружность и круг</h3><span class="lessons">урок 99</span></div>
+    <div class="grid g2">
+      <div>
+        <p><b>Окружность</b> — замкнутая линия, все точки которой одинаково удалены от <b>центра</b>. <b>Круг</b> — часть плоскости внутри окружности вместе с ней самой. Окружность — это «обруч», круг — «блин».</p>
+        <p><b>Радиус</b> — отрезок от центра до точки окружности. <b>Диаметр</b> — отрезок через центр, соединяющий две точки окружности; он равен двум радиусам. Чертят циркулем: раствор циркуля и есть радиус.</p>
+      </div>
+      <div class="sim" id="sim-circle" style="margin-top:0">
+        <div class="st">Модель «Циркуль»</div>
+        <div class="controls"><label>Радиус <input type="range" id="ci-r" min="1" max="6" value="3"> <b id="ci-rv">3</b> см</label><button class="b" id="ci-draw">Провести циркулем ▶</button></div>
+        <svg id="ci-svg" width="100%" viewBox="0 0 300 300"></svg>
+        <div id="ci-out"></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-thousand">
+    <div class="th"><span class="badge p3">Часть 3</span><h3>Тысяча. Объём</h3><span class="lessons">уроки 102, 104</span></div>
+    <div class="grid g2">
+      <div>
+        <p><b>Тысяча</b> — 10 сотен, новая единица счёта: 1000 = 10 сотен = 100 десятков = 1000 единиц. Хорошо видно на кубике: единичный кубик, «палочка» из 10, «пластина» из 100, большой куб из 1000.</p>
+        <p><b>Объём</b> — сколько места занимает тело в пространстве. Мерка — кубик: <b>1 см³</b> (кубик со стороной 1 см), <b>1 дм³</b> (= 1 литр), <b>1 м³</b>. Объём прямоугольного параллелепипеда <span class="m">V = a · b · c</span>: в одном слое <span class="m">a·b</span> кубиков, слоёв <span class="m">c</span>.</p>
+        <div class="key"><b>1 дм³ = 1000 см³.</b> Дециметр — 10 см, в слое 10·10 = 100 кубиков, слоёв 10. Связь с тысячей именно здесь.</div>
+      </div>
+      <div class="sim" id="sim-vol" style="margin-top:0">
+        <div class="st">Модель «Коробка из кубиков»</div>
+        <div class="controls">
+          <label>a <input type="range" id="vo-a" min="1" max="6" value="4"> <b id="vo-av">4</b></label>
+          <label>b <input type="range" id="vo-b" min="1" max="5" value="3"> <b id="vo-bv">3</b></label>
+          <label>c (слоёв) <input type="range" id="vo-c" min="1" max="5" value="2"> <b id="vo-cv">2</b></label>
+        </div>
+        <svg id="vo-svg" width="100%" viewBox="0 0 420 300"></svg>
+        <div class="out" id="vo-out"></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-round">
+    <div class="th"><span class="badge p3">Часть 3</span><h3>Умножение и деление на 10 и 100. Круглые числа. Свойства умножения</h3><span class="lessons">уроки 105, 108–112</span></div>
+    <div class="grid g2">
+      <div>
+        <p><span class="m">7 · 10 = 70</span>: 7 десятков. <span class="m">7 · 100 = 700</span>: 7 сотен. Отсюда «правило нуля», но объяснять его надо через разряды, а не «просто припиши ноль».</p>
+        <p><b>Круглые числа</b> умножают и делят «в десятках»:</p>
+        <ul>
+          <li><span class="m">40 · 3</span> = 4 дес. · 3 = 12 дес. = <b>120</b></li>
+          <li><span class="m">120 : 4</span> = 12 дес. : 4 = 3 дес. = <b>30</b></li>
+          <li><span class="m">80 : 20</span> = 8 дес. : 2 дес. = <b>4</b> (десятки «сокращаются»)</li>
+        </ul>
+      </div>
+      <div>
+        <p><b>Свойства умножения</b>: переместительное <span class="m">a·b = b·a</span> и сочетательное <span class="m">(a·b)·c = a·(b·c)</span>. Пример пользы: <span class="m">25 · 7 · 4 = 7 · (25 · 4) = 700</span>.</p>
+        <div class="err"><ul><li><span class="m">120 : 4 = 3</span>: потерял «десятки» в ответе.</li><li><span class="m">50 · 4 = 20</span> или <span class="m">2000</span>: путаница с нулями. Проверяйте прикидкой: 50 · 4 — это четыре раза по полсотни.</li></ul></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-distr">
+    <div class="th"><span class="badge p3">Часть 3</span><h3>Умножение суммы на число. Деление суммы на число</h3><span class="lessons">уроки 113, 117</span></div>
+    <div class="grid g2">
+      <div>
+        <div class="key"><span class="m">(a + b) · c = a · c + b · c</span><br><span class="m">(a + b) : c = a : c + b : c</span> (если оба слагаемых делятся на c)</div>
+        <p>Это ключ к умножению «за пределами таблицы»: <span class="m">23 · 4 = (20 + 3) · 4 = 80 + 12 = 92</span>; <span class="m">72 : 3 = (60 + 12) : 3 = 20 + 4 = 24</span>. Хитрость деления — разбить делимое на <b>удобные</b> слагаемые, каждое из которых делится.</p>
+      </div>
+      <div>
+        <div class="err"><ul><li><span class="m">(20 + 3) · 4 = 20 · 4 + 3 = 83</span>: умножил только одно слагаемое. Модель-прямоугольник лечит это лучше всего: видно, что обе части прямоугольника имеют высоту 4.</li><li><span class="m">72 : 3 = 70 : 3 + 2 : 3</span>: разбил на неудобные слагаемые.</li></ul></div>
+      </div>
+    </div>
+    <div class="sim" id="sim-distr">
+      <div class="st">Модель «Разрезанный прямоугольник»</div>
+      <div class="controls">
+        <label>a <input type="range" id="ds-a" min="1" max="30" value="20"> <b id="ds-av">20</b></label>
+        <label>b <input type="range" id="ds-b" min="1" max="9" value="3"> <b id="ds-bv">3</b></label>
+        <label>c <input type="range" id="ds-c" min="1" max="9" value="4"> <b id="ds-cv">4</b></label>
+      </div>
+      <div class="stage"><svg id="ds-svg" width="100%" viewBox="0 0 700 220"></svg></div>
+      <div class="out" id="ds-out"></div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-guess">
+    <div class="th"><span class="badge p3">Часть 3</span><h3>Деление подбором частного</h3><span class="lessons">урок 119</span></div>
+    <p>Как разделить <span class="m">96 : 32</span>, если в таблице этого нет? Деление обратно умножению, значит, ищем, на что умножить 32, чтобы получить 96. Прикидываем: 32 — примерно 30, 96 — примерно 90, <span class="m">90 : 30 = 3</span>. Проверяем: <span class="m">32 · 3 = 96</span>. Если не подошло, пробуем соседнее число. Это прообраз деления уголком в 3–4 классе.</p>
+    <div class="sim" id="sim-guess">
+      <div class="st">Тренажёр «Подбери частное»</div>
+      <div class="bigq" id="gu-q"></div>
+      <div class="controls"><span>Пробую частное:</span><input class="ans" id="gu-ans"><button class="b pr" id="gu-try">Проверить умножением</button><button class="b" id="gu-new">Новый пример</button></div>
+      <div class="out" id="gu-log"></div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-rem">
+    <div class="th"><span class="badge p3">Часть 3</span><h3>Деление с остатком</h3><span class="lessons">уроки 121–122</span></div>
+    <div class="grid g2">
+      <div>
+        <p>17 конфет раскладываем по 5 в пакет: получается 3 полных пакета и 2 конфеты остаются. Запись: <span class="m">17 : 5 = 3 (ост. 2)</span>.</p>
+        <div class="key"><b>Остаток всегда меньше делителя.</b> Если остаток 5 или больше, можно было сделать ещё один пакет.<br><b>Проверка:</b> <span class="m">5 · 3 + 2 = 17</span> (делитель · неполное частное + остаток = делимое).</div>
+        <p><b>Как находить:</b> ищем самое большое число, меньшее 17, которое делится на 5 (это 15). <span class="m">15 : 5 = 3</span>, остаток <span class="m">17 − 15 = 2</span>.</p>
+      </div>
+      <div>
+        <div class="err"><ul><li><span class="m">17 : 5 = 2 (ост. 7)</span>: остаток больше делителя.</li><li>Если делимое меньше делителя (<span class="m">3 : 5</span>), теряется. Ответ: <span class="m">0 (ост. 3)</span> — ни одного полного пакета.</li></ul></div>
+        <p>Модель <a href="#sim-div">«Раздаём конфеты»</a> из части 2 сама показывает остаток, если выбрать неделящееся число, например 17 конфет по 5.</p>
+      </div>
+    </div>
+    <div class="sim" id="sim-rem">
+      <div class="st">Тренажёр деления с остатком</div>
+      <div class="bigq" id="rm-q"></div>
+      <div class="controls"><span>частное</span><input class="ans" id="rm-a1"><span>остаток</span><input class="ans" id="rm-a2"><button class="b pr" id="rm-check">Проверить</button><button class="b" id="rm-new">Следующий</button><span class="score" id="rm-score"></span></div>
+      <div class="fb" id="rm-fb"></div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-mmkm">
+    <div class="th"><span class="badge p3">Часть 3</span><h3>Единицы длины: миллиметр, километр</h3><span class="lessons">урок 114</span></div>
+    <div class="grid g2">
+      <div>
+        <table class="plain">
+          <tr><td>1 см = 10 мм</td><td>1 дм = 10 см = 100 мм</td></tr>
+          <tr><td>1 м = 10 дм = 100 см</td><td>1 км = 1000 м</td></tr>
+        </table>
+        <p>Единицы длины соседствуют, как разряды числа: каждая следующая в 10 раз больше (кроме скачка м → км в 1000 раз). Миллиметр — толщина монетки или ширина маленького деления линейки, километр — примерно 15 минут пешком.</p>
+      </div>
+      <div class="sim" id="sim-units" style="margin-top:0">
+        <div class="st">Тренажёр перевода единиц</div>
+        <div class="seg" id="un-kind"><button data-v="len" class="on">Длина</button><button data-v="time">Время</button></div>
+        <div class="bigq" id="un-q" style="font-size:26px"></div>
+        <div class="controls"><input class="ans" id="un-ans"><span id="un-unit"></span><button class="b pr" id="un-check">Проверить</button><button class="b" id="un-new">Следующий</button><span class="score" id="un-score"></span></div>
+        <div class="fb" id="un-fb"></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-time">
+    <div class="th"><span class="badge p3">Часть 3</span><h3>Время по часам. Сутки, час, минута</h3><span class="lessons">уроки 124–125</span></div>
+    <div class="grid g2">
+      <div>
+        <p><b>1 сутки = 24 ч</b>, <b>1 ч = 60 мин</b>. Короткая стрелка показывает часы, длинная — минуты. Каждое большое деление для минутной стрелки — 5 минут (вот где пригодилась таблица на 5!).</p>
+        <p>Петерсон учит обе формы: «7 часов 45 минут» и «без четверти восемь», а также «утра/вечера» (8:00 и 20:00 — это одно положение стрелок).</p>
+        <div class="err"><ul><li>При 7:45 называет «8 часов 45», потому что короткая стрелка почти у 8.</li><li>«Без пяти» путает с «пять минут».</li></ul></div>
+      </div>
+      <div class="sim" id="sim-clock" style="margin-top:0">
+        <div class="st">Модель «Часы»</div>
+        <div class="clockwrap">
+          <svg id="ck-svg" width="220" height="220" viewBox="0 0 220 220" style="touch-action:none;cursor:pointer"></svg>
+          <div>
+            <div class="controls"><button class="b sm" data-ck="-60">−1 ч</button><button class="b sm" data-ck="-5">−5 мин</button><button class="b sm" data-ck="5">+5 мин</button><button class="b sm" data-ck="60">+1 ч</button></div>
+            <div class="out" id="ck-out"></div>
+            <p class="muted" style="font-size:14px">Можно тянуть минутную стрелку пальцем или мышью.</p>
+            <button class="b" id="ck-quiz">Который час? (вопрос)</button>
+            <div class="controls" id="ck-qrow" style="display:none;margin-top:6px"><input class="ans" id="ck-h" placeholder="ч"> : <input class="ans" id="ck-m" placeholder="мин"><button class="b pr" id="ck-check">Проверить</button></div>
+            <div class="fb" id="ck-fb"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-tree">
+    <div class="th"><span class="badge p3">Часть 3</span><h3>Дерево возможностей</h3><span class="lessons">урок 126 (необязательная тема)</span></div>
+    <div class="grid g2">
+      <div>
+        <p>Как найти <b>все</b> варианты и ни одного не пропустить? Строим дерево: на первом уровне — все варианты первого выбора, от каждого — все варианты второго. Число «листьев» и есть ответ.</p>
+        <p>Пример: 3 рубашки и 2 шорт дают <span class="m">3 · 2 = 6</span> нарядов. Двузначные числа из цифр 1, 2, 3 без повторений: <span class="m">3 · 2 = 6</span>. С повторениями: <span class="m">3 · 3 = 9</span>.</p>
+        <div class="say">Главное умение — <b>систематичность</b>: сначала все варианты, начинающиеся с 1, потом с 2… Ребёнок, перебирающий «как попало», почти всегда теряет вариант.</div>
+      </div>
+      <div class="sim" id="sim-tree" style="margin-top:0">
+        <div class="st">Модель «Дерево возможностей»</div>
+        <div class="controls">
+          <select id="tr-kind">
+            <option value="digits">Числа из цифр 1, 2, 3 (без повторений)</option>
+            <option value="digitsr">Числа из цифр 1, 2, 3 (с повторениями)</option>
+            <option value="clothes">Наряды: 3 футболки × 2 шорт</option>
+            <option value="ice">Мороженое: 2 вафли × 3 вкуса</option>
+          </select>
+        </div>
+        <svg id="tr-svg" width="100%" viewBox="0 0 440 260"></svg>
+        <div id="tr-out"></div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ============ ЗАДАЧИ ============ -->
+<section class="section" id="tasks">
+  <h2>Текстовые задачи: как учит Петерсон</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Порядок работы над задачей</h3>
+      <ol>
+        <li><b>Прочитать</b> и пересказать своими словами: о чём задача, что известно, что надо найти.</li>
+        <li><b>Смоделировать</b>: схема из отрезков (целое и части), рисунок или краткая запись таблицей.</li>
+        <li><b>Найти план</b>: «Чтобы ответить на вопрос, мне надо знать… А это я знаю? Нет — значит, сначала найду…» (рассуждение от вопроса).</li>
+        <li><b>Решить</b> по действиям или выражением.</li>
+        <li><b>Проверить и записать ответ</b> полным предложением или кратко с наименованием.</li>
+      </ol>
+      <div class="say">Самый сильный вопрос: «Что нужно знать, чтобы ответить на вопрос задачи?» Он превращает составную задачу в цепочку простых.</div>
+    </div>
+    <div class="card">
+      <h3>Опорная схема «целое и части»</h3>
+      <svg viewBox="0 0 420 110" width="100%">
+        <rect x="20" y="40" width="230" height="26" fill="#bfdbfe" stroke="#1d4ed8"/><rect x="250" y="40" width="150" height="26" fill="#fed7aa" stroke="#c2410c"/>
+        <text x="120" y="32" font-size="15">часть</text><text x="305" y="32" font-size="15">часть</text>
+        <path d="M20 76 q 0 12 12 12 h 162 q 16 0 16 12 q 0 -12 16 -12 h 162 q 12 0 12 -12" fill="none" stroke="#333" stroke-width="1.5"/>
+        <text x="190" y="108" font-size="15">целое</text>
+      </svg>
+      <ul>
+        <li>Нужно целое — <b>складываем</b> части.</li>
+        <li>Нужна часть — из целого <b>вычитаем</b> другую часть.</li>
+        <li>Если все части равны, целое — <b>произведение</b>, часть — <b>частное</b>.</li>
+      </ul>
+      <p>Почти любая задача второго класса — эта схема, нарисованная по-разному. Её же используют для уравнений.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Основные типы задач 2 класса</h3>
+    <table class="plain">
+      <tr><th>Тип</th><th>Пример</th><th>Действие</th></tr>
+      <tr><td>Нахождение целого / части</td><td>В классе 14 девочек и 12 мальчиков. Сколько всего детей?</td><td>+ / −</td></tr>
+      <tr><td>На сколько больше / меньше</td><td>У Маши 15 марок, у Коли 9. На сколько у Маши больше?</td><td>−</td></tr>
+      <tr><td>Смысл умножения</td><td>В 4 коробках по 6 карандашей. Сколько карандашей?</td><td><span class="m">6 · 4</span></td></tr>
+      <tr><td>Деление на равные части</td><td>24 тетради раздали 6 ученикам поровну. Сколько получил каждый?</td><td>:</td></tr>
+      <tr><td>Деление по содержанию</td><td>24 тетради раздали по 6. Сколько учеников получили тетради?</td><td>:</td></tr>
+      <tr><td>В … раз больше / меньше</td><td>Кот весит 4 кг, собака в 5 раз больше. Сколько весит собака?</td><td>· / :</td></tr>
+      <tr><td>Во сколько раз</td><td>Ручка стоит 30 р., карандаш 6 р. Во сколько раз ручка дороже?</td><td>:</td></tr>
+      <tr><td>Косвенная форма</td><td>У Пети 12 машинок, это на 4 больше, чем у Васи. Сколько у Васи?</td><td>− (а не +!)</td></tr>
+      <tr><td>Составные (2–3 действия)</td><td>Купили 3 пачки по 8 печений и съели 10. Сколько осталось?</td><td><span class="m">8 · 3 − 10</span></td></tr>
+    </table>
+    <p class="muted">Петерсон также учит составлять <b>обратные задачи</b>: из «было 8, добавили 5, стало 13» сделать «стало 13, добавили 5, сколько было?». Это отличная домашняя игра: ребёнок сам придумывает задачу, вы решаете.</p>
+  </div>
+  <div class="sim" id="sim-wp">
+    <div class="st">Генератор текстовых задач</div>
+    <div class="controls">
+      <select id="wp-type">
+        <option value="all">Все типы вперемешку</option>
+        <option value="part">Целое и части</option>
+        <option value="diff">На сколько больше / меньше</option>
+        <option value="mult">Смысл умножения</option>
+        <option value="dive">Деление на равные части</option>
+        <option value="divc">Деление по содержанию</option>
+        <option value="times">В … раз больше / меньше</option>
+        <option value="ratio">Во сколько раз</option>
+        <option value="indir">Косвенная форма</option>
+        <option value="comp">Составные</option>
+      </select>
+      <button class="b" id="wp-new">Новая задача</button><span class="score" id="wp-score"></span>
+    </div>
+    <div class="out" id="wp-q" style="font-size:19px"></div>
+    <div class="controls"><input class="ans" id="wp-ans"><span id="wp-unit"></span><button class="b pr" id="wp-check">Проверить</button><button class="b" id="wp-hint">Подсказка</button><button class="b" id="wp-sol">Решение</button></div>
+    <div class="fb" id="wp-fb"></div>
+  </div>
+</section>
+
+<!-- ============ ТРЕНАЖЁР ============ -->
+<section class="section" id="drill">
+  <h2>Смешанный тренажёр и печать листа</h2>
+  <div class="card">
+    <p>Отметьте темы, нажмите «Составить». Можно решать на экране (проверка сразу) или напечатать лист: на первой странице примеры, на второй — ответы для родителя.</p>
+    <div class="controls" id="dr-topics"></div>
+    <div class="controls" style="margin-top:10px">
+      <label>Количество: <select id="dr-n"><option>10</option><option selected>20</option><option>30</option></select></label>
+      <button class="b pr" id="dr-make">Составить</button>
+      <button class="b" id="dr-check">Проверить всё</button>
+      <button class="b" id="dr-print">🖨 Печать</button>
+      <span class="score" id="dr-score"></span>
+    </div>
+    <ol class="tasklist" id="dr-list" style="columns:2;column-gap:30px"></ol>
+  </div>
+</section>
+
+<footer>
+  <p>Пособие составлено по программе курса «Учусь учиться» Л. Г. Петерсон для 2 класса (учебник в трёх частях) и типовому календарно-тематическому плану на 136 часов. Это домашнее пособие для родителя; оно не заменяет учебник и не воспроизводит его задания. Тексты задач и модели — авторские.</p>
+  <p><a href="index.html">← Все материалы</a></p>
+</footer>
+</div>
+
+<div id="sheet"></div>
+<script>
+"use strict";
+/* ---------- общие помощники ---------- */
+const $ = id => document.getElementById(id);
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function seg(id, cb) {
+  const box = $(id);
+  box.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    box.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    cb(b.dataset.v);
+  });
+  return () => box.querySelector('button.on').dataset.v;
+}
+function fb(id, ok, html) {
+  const f = $(id);
+  f.className = 'fb ' + (ok === null ? '' : ok ? 'ok' : 'bad');
+  f.innerHTML = html || '';
+}
+function plural(n, one, few, many) {
+  const n10 = n % 10, n100 = n % 100;
+  if (n10 === 1 && n100 !== 11) return one;
+  if (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) return few;
+  return many;
+}
+const rz = k => plural(k, 'раз', 'раза', 'раз');
+const numsIn = s => (String(s).match(/\d+/g) || []).map(Number);
+function onEnter(inputId, fn) { $(inputId).addEventListener('keydown', e => { if (e.key === 'Enter') fn(); }); }
+function scorer(id) {
+  let ok = 0, all = 0;
+  return { add(good) { all++; if (good) ok++; $(id).textContent = `верно ${ok} из ${all}`; } };
+}
+function words(n) {
+  if (n === 0) return 'ноль';
+  if (n === 1000) return 'тысяча';
+  const H = ['', 'сто', 'двести', 'триста', 'четыреста', 'пятьсот', 'шестьсот', 'семьсот', 'восемьсот', 'девятьсот'];
+  const T = ['', 'десять', 'двадцать', 'тридцать', 'сорок', 'пятьдесят', 'шестьдесят', 'семьдесят', 'восемьдесят', 'девяносто'];
+  const O = ['', 'один', 'два', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять'];
+  const TEEN = ['десять', 'одиннадцать', 'двенадцать', 'тринадцать', 'четырнадцать', 'пятнадцать', 'шестнадцать', 'семнадцать', 'восемнадцать', 'девятнадцать'];
+  const h = Math.floor(n / 100), t = Math.floor(n / 10) % 10, o = n % 10;
+  const parts = [H[h]];
+  if (t === 1) parts.push(TEEN[o]); else { parts.push(T[t]); parts.push(O[o]); }
+  return parts.filter(Boolean).join(' ');
+}
+
+/* ---------- 1. Столбик ---------- */
+(function () {
+  const getOp = seg('col-op', () => reset());
+  let st;
+  function reset() {
+    let a = Math.max(0, Math.min(999, +$('col-a').value || 0)), b = Math.max(0, Math.min(999, +$('col-b').value || 0));
+    const op = getOp();
+    const n = Math.max(String(a).length, String(b).length) + (op === '+' ? 1 : 0);
+    st = { a, b, op, n, i: -1, res: [], marks: [], carry: 0, done: false, msgs: [] };
+    if (op === '−' && b > a) { st.done = true; st.msgs = ['Уменьшаемое меньше вычитаемого. Во 2 классе так вычитать нельзя: поменяйте числа местами.']; }
+    else st.msgs = ['Подписываем числа <b>разряд под разрядом</b>: единицы под единицами, десятки под десятками. Нажмите «Следующий шаг».'];
+    draw();
+  }
+  const NAMES = ['единиц', 'десятков', 'сотен', 'тысяч'];
+  const NAME1 = ['единицу', 'десяток', 'сотню', 'тысячу'];
+  function step() {
+    if (st.done) return;
+    st.i++;
+    const i = st.i, da = Math.floor(st.a / 10 ** i) % 10, db = Math.floor(st.b / 10 ** i) % 10;
+    const lenMax = Math.max(String(st.a).length, String(st.b).length);
+    if (st.op === '+') {
+      if (i >= lenMax) {
+        if (st.carry) { st.res[i] = 1; st.msgs.push(`Запомненную 1 ${NAME1[i]} пишем в разряд ${NAMES[i]}. Готово: <b>${st.a} + ${st.b} = ${st.a + st.b}</b>.`); }
+        else st.msgs.push(`Готово: <b>${st.a} + ${st.b} = ${st.a + st.b}</b>.`);
+        st.done = true; draw(); return;
+      }
+      const s = da + db + st.carry;
+      let m = `Разряд ${NAMES[i]}: ${da} + ${db}` + (st.carry ? ` + 1 (запомненный)` : '') + ` = ${s}.`;
+      if (s >= 10) { m += ` Это ${s} = 10 + ${s - 10}: пишу <b>${s % 10}</b>, а 1 ${NAME1[i + 1]} запоминаю (точка над разрядом ${NAMES[i + 1]}).`; st.marks[i + 1] = '•'; }
+      else m += ` Пишу <b>${s}</b>.`;
+      st.res[i] = s % 10; st.carry = s >= 10 ? 1 : 0; st.msgs.push(m);
+      if (i === lenMax - 1 && !st.carry) { st.done = true; st.msgs.push(`Готово: <b>${st.a} + ${st.b} = ${st.a + st.b}</b>.`); }
+    } else {
+      let have = da - st.carry, m = `Разряд ${NAMES[i]}: `;
+      if (st.carry) m += da === 0 ? `здесь 0, а мы уже заняли отсюда 1 ${NAME1[i]}. ` : `было ${da}, но 1 ${NAME1[i]} мы отдали младшему разряду, осталось ${have}. `;
+      let borrow = 0;
+      if (have < db) {
+        borrow = 1; have += 10; st.marks[i + 1] = '•';
+        m += (da === 0 && st.carry) ? `Занимаю 1 ${NAME1[i + 1]} (точка над разрядом ${NAMES[i + 1]}): это 10 ${NAMES[i]}, но один мы уже отдали, стало ${have}. `
+          : `Из ${have - 10} вычесть ${db} нельзя, занимаю 1 ${NAME1[i + 1]} (точка над разрядом ${NAMES[i + 1]}): это 10 ${NAMES[i]}, стало ${have}. `;
+      }
+      m += `${have} − ${db} = <b>${have - db}</b>.`;
+      st.res[i] = have - db; st.carry = borrow; st.msgs.push(m);
+      if (i === lenMax - 1) {
+        st.done = true;
+        st.msgs.push(`Готово: <b>${st.a} − ${st.b} = ${st.a - st.b}</b>. Проверка сложением: ${st.a - st.b} + ${st.b} = ${st.a}.`);
+      }
+    }
+    draw();
+  }
+  function draw() {
+    const { a, b, n, op } = st;
+    const digitsOf = (x) => { const s = String(x); return Array.from({ length: n }, (_, k) => { const idx = s.length - n + k; return idx >= 0 ? s[idx] : ''; }); };
+    const row = (cells, cls = '', sign = '') => `<div class="row ${cls}"><div class="sign">${sign}</div>${cells.map((c, k) => `<div class="c ${n - 1 - k === st.i ? 'cur' : ''}">${c}</div>`).join('')}</div>`;
+    const marks = Array.from({ length: n }, (_, k) => `<span class="dot">${st.marks[n - 1 - k] || ''}</span>`);
+    // результат: убираем ведущие нули слева, если вычитание завершено
+    let res = Array.from({ length: n }, (_, k) => { const p = n - 1 - k; return st.res[p] !== undefined ? st.res[p] : ''; });
+    if (st.done && op === '−') { let lead = true; res = res.map((c, k) => { if (lead && c === 0 && k < n - 1) return ''; if (c !== '') lead = false; return c; }); }
+    $('col-view').innerHTML = `<div class="row carry"><div class="sign"></div>${marks.map(m => `<div class="c carry">${m}</div>`).join('')}</div>` +
+      row(digitsOf(a), '', '') + row(digitsOf(b), '', op) + `<div class="line"></div>` + row(res);
+    $('col-say').innerHTML = st.msgs.map((m, k) => `<p style="margin:4px 0;${k === st.msgs.length - 1 ? '' : 'color:#667085'}">${m}</p>`).join('');
+    $('col-step').disabled = st.done;
+  }
+  $('col-step').onclick = step;
+  $('col-reset').onclick = reset;
+  $('col-a').oninput = reset; $('col-b').oninput = reset;
+  $('col-rand').onclick = () => {
+    const three = Math.random() < 0.5;
+    let a, b;
+    if (getOp() === '+') { a = three ? rnd(100, 600) : rnd(15, 69); b = three ? rnd(100, 380) : rnd(15, 29); }
+    else { a = three ? pick([rnd(200, 900), rnd(2, 9) * 100, rnd(20, 90) * 10 + rnd(0, 3)]) : rnd(30, 99); b = three ? rnd(100, a - 1) : rnd(11, a - 1); }
+    $('col-a').value = a; $('col-b').value = b; reset();
+  };
+  reset();
+})();
+
+/* ---------- 2. Разряды ---------- */
+(function () {
+  let h = 0, t = 0, o = 0, target = null;
+  const box = { h: $('pv-h'), t: $('pv-t'), o: $('pv-o') };
+  function flash(k) { box[k].classList.remove('flash'); void box[k].offsetWidth; box[k].classList.add('flash'); }
+  let note = '';
+  function act(k) {
+    note = '';
+    if (k === 'o+') { o++; if (o >= 10) { o -= 10; t++; flash('t'); note = '10 единиц склеились в 1 десяток!'; } }
+    if (k === 't+') { t++; if (t >= 10) { t -= 10; h++; flash('h'); note = '10 десятков склеились в 1 сотню!'; } }
+    if (k === 'h+') { if (h >= 9) note = '10 сотен — это уже тысяча, число четырёхзначное. Это тема третьей части!'; else h++; }
+    if (k === 'o-') { if (o) o--; else note = 'Единиц нет. Разбейте десяток (✂ в столбце десятков).'; }
+    if (k === 't-') { if (t) t--; else note = 'Десятков нет. Разбейте сотню (✂ в столбце сотен).'; }
+    if (k === 'h-') { if (h) h--; }
+    if (k === 'hx') { if (h) { h--; t += 10; flash('t'); note = '1 сотню разбили на 10 десятков. Число не изменилось!'; } }
+    if (k === 'tx') { if (t) { t--; o += 10; flash('o'); note = '1 десяток разбили на 10 единиц. Число не изменилось!'; } }
+    if (h > 9) { h = 9; }
+    if (100 * h + 10 * t + o > 999) { note = 'Больше 999 не помещается.'; }
+    draw();
+  }
+  function draw() {
+    box.h.querySelector('.items').innerHTML = '<div class="hund"></div>'.repeat(h);
+    box.t.querySelector('.items').innerHTML = '<div class="ten"></div>'.repeat(t);
+    box.o.querySelector('.items').innerHTML = '<div class="one"></div>'.repeat(o);
+    const n = 100 * h + 10 * t + o;
+    const parts = [h && h * 100, t && t * 10, o].filter(Boolean);
+    $('pv-out').innerHTML = `<b style="font-size:30px">${n}</b> — ${words(n)}<br>` +
+      `${h} сот. ${t} дес. ${o} ед.` + (t > 9 || o > 9 ? ' <span class="muted">(разряд переполнен: можно склеить нажатием «+»)</span>' : '') +
+      `<br>${n} = ${parts.length ? parts.join(' + ') : 0}; всего десятков в числе: ${Math.floor(n / 10)}` + (note ? `<br><span style="color:#b45309">${note}</span>` : '');
+    if (target !== null) {
+      if (n === target && t < 10 && o < 10) { fb('pv-fb', true, `Верно! Собрано число ${target}.`); target = null; }
+      else fb('pv-fb', null, '');
+      if (target !== null) { $('pv-fb').className = 'fb ok'; $('pv-fb').style.background = '#eef6ff'; $('pv-fb').style.color = '#1f2328'; $('pv-fb').innerHTML = `Задание: собери число <b>«${words(target)}»</b>`; }
+      else { $('pv-fb').style.background = ''; $('pv-fb').style.color = ''; }
+    }
+  }
+  document.querySelectorAll('[data-pv]').forEach(b => b.onclick = () => act(b.dataset.pv));
+  $('pv-set').onclick = () => { const n = Math.max(0, Math.min(999, +$('pv-target').value || 0)); h = Math.floor(n / 100); t = Math.floor(n / 10) % 10; o = n % 10; note = ''; target = null; fb('pv-fb', null); draw(); };
+  $('pv-clear').onclick = () => { h = t = o = 0; note = ''; draw(); };
+  $('pv-quiz').onclick = () => { h = t = o = 0; note = ''; target = pick([rnd(101, 999), rnd(1, 9) * 100 + rnd(1, 9), rnd(1, 9) * 100 + rnd(1, 9) * 10, rnd(1, 9) * 100 + rnd(10, 19)]); draw(); };
+  $('pv-set').onclick();
+})();
+
+/* ---------- 3. Числовая машина ---------- */
+(function () {
+  let chain = [{ op: '+', n: 5 }];
+  const sym = { '+': '+', '-': '−', '*': '·', '/': ':' };
+  const inv = { '+': '-', '-': '+', '*': '/', '/': '*' };
+  const apply = (x, op, n) => op === '+' ? x + n : op === '-' ? x - n : op === '*' ? x * n : (n && x % n === 0 ? x / n : NaN);
+  function ui() {
+    $('op-chain').innerHTML = chain.map((c, i) => `<span style="margin-right:8px">→ <select data-i="${i}" class="opsel">${Object.keys(sym).map(k => `<option value="${k}" ${k === c.op ? 'selected' : ''}>${sym[k]}</option>`).join('')}</select> <input type="number" data-i="${i}" class="opn" value="${c.n}" style="width:60px"></span>`).join('');
+    document.querySelectorAll('.opsel').forEach(s => s.onchange = () => { chain[+s.dataset.i].op = s.value; draw(); });
+    document.querySelectorAll('.opn').forEach(s => s.oninput = () => { chain[+s.dataset.i].n = +s.value || 0; draw(); });
+    draw();
+  }
+  function draw(hideIn) {
+    const svg = $('op-svg'); svg.innerHTML = '';
+    let x = +$('op-in').value || 0;
+    const vals = [x]; chain.forEach(c => { x = apply(x, c.op, c.n); vals.push(x); });
+    const k = chain.length, W = 760, step = (W - 80) / (k + 0.0001);
+    const cx = i => 40 + i * (W - 80) / k;
+    vals.forEach((v, i) => {
+      const X = cx(i);
+      el('circle', { cx: X, cy: 60, r: 30, fill: i === 0 ? '#dcfce7' : i === k ? '#dbeafe' : '#fff', stroke: '#64748b' }, svg);
+      el('text', { x: X, y: 67, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 700 }, svg, (i === 0 && hideIn) ? '?' : (Number.isNaN(v) ? '✗' : v));
+      el('text', { x: X, y: 108, 'text-anchor': 'middle', 'font-size': 12, fill: '#667085' }, svg, i === 0 ? 'вход' : i === k ? 'результат' : '');
+    });
+    chain.forEach((c, i) => {
+      const x1 = cx(i) + 32, x2 = cx(i + 1) - 32, xm = (x1 + x2) / 2;
+      el('line', { x1, y1: 50, x2: x2 - 4, y2: 50, stroke: '#16a34a', 'stroke-width': 2.5 }, svg);
+      el('path', { d: `M${x2 - 10} 44 L${x2} 50 L${x2 - 10} 56 Z`, fill: '#16a34a' }, svg);
+      el('text', { x: xm, y: 40, 'text-anchor': 'middle', 'font-size': 17, fill: '#15803d', 'font-weight': 700 }, svg, sym[c.op] + c.n);
+      el('line', { x1: x2, y1: 72, x2: x1 + 4, y2: 72, stroke: '#ea580c', 'stroke-width': 2, 'stroke-dasharray': '5 4' }, svg);
+      el('path', { d: `M${x1 + 10} 66 L${x1} 72 L${x1 + 10} 78 Z`, fill: '#ea580c' }, svg);
+      el('text', { x: xm, y: 92, 'text-anchor': 'middle', 'font-size': 15, fill: '#c2410c' }, svg, sym[inv[c.op]] + c.n);
+    });
+    return vals;
+  }
+  $('op-in').oninput = () => draw();
+  $('op-add').onclick = () => { if (chain.length < 4) { chain.push({ op: pick(['+', '-', '*']), n: rnd(2, 6) }); ui(); } };
+  $('op-del').onclick = () => { if (chain.length > 1) { chain.pop(); ui(); } };
+  let secret = null;
+  $('op-game').onclick = () => {
+    for (let tries = 0; tries < 200; tries++) {
+      const len = rnd(1, 3); chain = [];
+      for (let i = 0; i < len; i++) { const op = pick(['+', '-', '*', '/']); chain.push({ op, n: op === '*' || op === '/' ? rnd(2, 5) : rnd(2, 20) }); }
+      secret = rnd(1, 30);
+      let x = secret, ok = true;
+      for (const c of chain) { x = apply(x, c.op, c.n); if (!(x >= 0) || x > 100 || !Number.isInteger(x)) ok = false; }
+      if (ok) break;
+    }
+    $('op-in').value = secret; ui(); draw(true);
+    const vals = draw(true);
+    $('op-q').innerHTML = `Машина выдала <b>${vals[vals.length - 1]}</b>. Какое число положили?`;
+    $('op-ans').style.display = $('op-check').style.display = ''; $('op-ans').value = ''; $('op-ans').focus(); fb('op-fb', null);
+  };
+  const check = () => {
+    if (secret === null) return;
+    const v = +$('op-ans').value;
+    let x = 0; const vals = draw(); const out = vals[vals.length - 1];
+    let path = `${out}`; x = out;
+    for (let i = chain.length - 1; i >= 0; i--) { const c = chain[i]; const io = inv[c.op]; const y = apply(x, io, c.n); path += ` ${sym[io]} ${c.n} = ${y}`; x = y; if (i) path += ';  ' + y; }
+    fb('op-fb', v === secret, (v === secret ? 'Верно! ' : `Нет, было ${secret}. `) + `Обратный ход (обратные операции в обратном порядке): ${path}.`);
+    secret = null;
+  };
+  $('op-check').onclick = check; onEnter('op-ans', check);
+  ui();
+})();
+
+/* ---------- 4. Цепочки ---------- */
+(function () {
+  const sc = scorer('ch-score'); let ans = 0;
+  function make() {
+    const t = rnd(0, 4); let seq = [], rule = '';
+    if (t === 0) { const s = rnd(1, 20), d = rnd(2, 9); for (let i = 0; i < 6; i++) seq.push(s + i * d); rule = `каждый раз прибавляем ${d}`; }
+    if (t === 1) { const d = rnd(2, 9), s = d * 6 + rnd(5, 40); for (let i = 0; i < 6; i++) seq.push(s - i * d); rule = `каждый раз вычитаем ${d}`; }
+    if (t === 2) { const a = rnd(3, 9), b = rnd(1, a - 1); let x = rnd(1, 15); for (let i = 0; i < 6; i++) { seq.push(x); x += i % 2 === 0 ? a : -b; } rule = `по очереди +${a} и −${b}`; }
+    if (t === 3) { let x = rnd(1, 3); for (let i = 0; i < 6; i++) { seq.push(x); x *= 2; } rule = 'каждый раз удваиваем (×2)'; }
+    if (t === 4) { let x = rnd(1, 10); for (let i = 0; i < 6; i++) { seq.push(x); x += i + 1; } rule = 'прибавляем 1, 2, 3, 4, … (шаг растёт)'; }
+    ans = seq[5];
+    $('ch-q').innerHTML = seq.slice(0, 5).join(', ') + ', <b>?</b>';
+    $('ch-q').dataset.rule = rule; $('ch-ans').value = ''; fb('ch-fb', null);
+  }
+  const check = () => { const ok = +$('ch-ans').value === ans; sc.add(ok); fb('ch-fb', ok, (ok ? 'Верно! ' : `Следующее число ${ans}. `) + 'Правило: ' + $('ch-q').dataset.rule + '.'); };
+  $('ch-check').onclick = check; onEnter('ch-ans', check); $('ch-next').onclick = make; make();
+})();
+</script>
+<script>
+"use strict";
+/* ---------- 5. Порядок действий ---------- */
+const OPS = { '+': (a, b) => a + b, '−': (a, b) => a - b, '·': (a, b) => a * b, ':': (a, b) => (b && a % b === 0 ? a / b : NaN) };
+// tokens: {t:'n',v} | {t:'o',v,id} | {t:'('} | {t:')'}
+function solveExpr(tokens) {
+  let list = tokens.map(x => ({ ...x })); const steps = [];
+  const pickOp = (from, to) => {
+    for (let i = from; i < to; i++) if (list[i].t === 'o' && (list[i].v === '·' || list[i].v === ':')) return i;
+    for (let i = from; i < to; i++) if (list[i].t === 'o') return i;
+    return -1;
+  };
+  for (let guard = 0; guard < 50; guard++) {
+    let from = 0, to = list.length;
+    const open = list.findIndex(x => x.t === '(');
+    if (open >= 0) { from = open + 1; to = list.findIndex((x, i) => i > open && x.t === ')'); }
+    const i = pickOp(from, to);
+    if (i < 0) {
+      if (open >= 0) { list.splice(to, 1); list.splice(open, 1); continue; }
+      break;
+    }
+    const a = list[i - 1].v, b = list[i + 1].v, r = OPS[list[i].v](a, b);
+    steps.push({ id: list[i].id, a, op: list[i].v, b, r });
+    if (!(r >= 0) || !Number.isInteger(r)) return null;
+    list.splice(i - 1, 3, { t: 'n', v: r });
+  }
+  return { steps, value: list[0].v };
+}
+function genExpr(level, maxV = 100) {
+  for (let tries = 0; tries < 2000; tries++) {
+    const nOps = level === 3 ? rnd(2, 4) : 3;
+    const ops = []; for (let i = 0; i < nOps; i++) ops.push(level === 3 ? pick(['+', '−', '·', ':']) : pick(['+', '−']));
+    const nums = []; for (let i = 0; i <= nOps; i++) {
+      const nearMul = (i > 0 && (ops[i - 1] === '·' || ops[i - 1] === ':')) || (i < nOps && ops[i] === '·');
+      nums.push(nearMul ? rnd(2, 9) : (level === 3 ? rnd(2, 40) : rnd(3, 60)));
+    }
+    // деление: делимое подгоним под делитель
+    for (let i = 0; i < nOps; i++) if (ops[i] === ':' && (i === 0 || ops[i - 1] !== '·' && ops[i - 1] !== ':')) nums[i] = nums[i + 1] * rnd(2, 9);
+    const tokens = []; let id = 0;
+    nums.forEach((v, i) => { tokens.push({ t: 'n', v }); if (i < nOps) tokens.push({ t: 'o', v: ops[i], id: id++ }); });
+    if (level >= 2 && (level === 2 || Math.random() < 0.6)) {
+      const s = rnd(0, nOps - 1), e = rnd(s + 1, Math.min(nOps, s + 2));
+      if (!(s === 0 && e === nOps)) { tokens.splice(2 * e + 1, 0, { t: ')' }); tokens.splice(2 * s, 0, { t: '(' }); }
+    }
+    const res = solveExpr(tokens);
+    if (!res) continue;
+    if (res.steps.some(s => s.r > maxV) || res.value > maxV) continue;
+    // в скобках должно быть хотя бы одно действие, и порядок не должен совпадать с «просто слева направо» слишком часто на уровне 3
+    if (level === 3 && res.steps.every((s, k) => s.id === k) && Math.random() < 0.7) continue;
+    return { tokens, ...res };
+  }
+  return null;
+}
+const exprText = tokens => tokens.map(x => x.t === 'n' ? x.v : x.t === 'o' ? ` ${x.v} ` : x.t).join('').replace(/\( /g, '(').replace(/ \)/g, ')');
+
+(function () {
+  const sc = scorer('ord-score');
+  let lvl = 1, cur, done;
+  seg('ord-lvl', v => { lvl = +v; make(); });
+  function make() {
+    cur = genExpr(lvl); done = 0;
+    $('ord-expr').innerHTML = cur.tokens.map(x => x.t === 'o'
+      ? `<span style="display:inline-block;position:relative"><span class="ordno" data-id="${x.id}" style="position:absolute;left:0;right:0;top:-18px;font-size:16px;color:#b42318;font-weight:700"></span><button class="b" data-id="${x.id}" style="font-size:26px;padding:0 10px;margin:0 4px;font-family:inherit">${x.v}</button></span>`
+      : `<span>${x.t === 'n' ? x.v : x.t}</span>`).join('');
+    $('ord-expr').style.paddingTop = '24px';
+    $('ord-out').innerHTML = ''; fb('ord-fb', null);
+    $('ord-expr').querySelectorAll('button').forEach(b => b.onclick = () => click(+b.dataset.id, b));
+  }
+  let errors = 0;
+  function click(id, btn) {
+    if (done >= cur.steps.length) return;
+    const need = cur.steps[done];
+    if (id !== need.id) {
+      errors++;
+      const opv = cur.tokens.find(x => x.id === id).v;
+      let why = 'Сначала выполняют действия в скобках.';
+      const inPar = (tid) => { let depth = 0; for (const x of cur.tokens) { if (x.t === '(') depth++; if (x.t === ')') depth--; if (x.id === tid) return depth > 0; } return false; };
+      if (inPar(need.id) === inPar(id)) why = ('·:'.includes(need.op) && '+−'.includes(opv)) ? 'Умножение и деление выполняются раньше сложения и вычитания.' : 'Действия одной ступени выполняются по порядку слева направо.';
+      fb('ord-fb', false, 'Пока рано. ' + why);
+      return;
+    }
+    done++;
+    btn.disabled = true;
+    document.querySelector(`.ordno[data-id="${id}"]`).textContent = done;
+    $('ord-out').innerHTML += `${done}) ${need.a} ${need.op} ${need.b} = ${need.r}<br>`;
+    fb('ord-fb', null);
+    if (done === cur.steps.length) { fb('ord-fb', true, `Готово! Значение выражения: <b>${cur.value}</b>.`); sc.add(errors === 0); errors = 0; }
+  }
+  $('ord-new').onclick = make; make();
+})();
+
+/* ---------- 6. Клетчатое поле ---------- */
+(function () {
+  const C = 36, X0 = 40, Y0 = 10;
+  let mode = 's', task = null;
+  seg('gr-mode', v => { mode = v; draw(); });
+  function draw() {
+    const a = +$('gr-a').value, b = +$('gr-b').value;
+    $('gr-av').textContent = a; $('gr-bv').textContent = b;
+    const svg = $('gr-svg'); svg.innerHTML = '';
+    for (let i = 0; i <= 12; i++) el('line', { x1: X0 + i * C, y1: Y0, x2: X0 + i * C, y2: Y0 + 8 * C, stroke: '#e2e8f0' }, svg);
+    for (let j = 0; j <= 8; j++) el('line', { x1: X0, y1: Y0 + j * C, x2: X0 + 12 * C, y2: Y0 + j * C, stroke: '#e2e8f0' }, svg);
+    const hide = task !== null;
+    let k = 0;
+    for (let j = 0; j < b; j++) for (let i = 0; i < a; i++) {
+      k++;
+      el('rect', { x: X0 + i * C + 1, y: Y0 + j * C + 1, width: C - 2, height: C - 2, fill: mode === 's' ? (j % 2 ? '#bfdbfe' : '#93c5fd') : '#eff6ff' }, svg);
+      if (mode === 's' && !hide) el('text', { x: X0 + i * C + C / 2, y: Y0 + j * C + C / 2 + 5, 'text-anchor': 'middle', 'font-size': 13, fill: '#1e3a8a' }, svg, k);
+    }
+    el('rect', { x: X0, y: Y0, width: a * C, height: b * C, fill: 'none', stroke: mode === 'p' ? '#ea580c' : '#1d4ed8', 'stroke-width': mode === 'p' ? 5 : 2 }, svg);
+    el('text', { x: X0 + a * C / 2, y: Y0 + b * C + 20, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 700 }, svg, `${a} см`);
+    el('text', { x: X0 - 6, y: Y0 + b * C / 2 + 5, 'text-anchor': 'end', 'font-size': 16, 'font-weight': 700 }, svg, `${b} см`);
+    if (hide) { $('gr-out').innerHTML = ''; return; }
+    $('gr-out').innerHTML = mode === 's'
+      ? `В одном ряду ${a} кв. см, рядов ${b}. Площадь <b>S = ${a} · ${b} = ${a * b} см²</b>` + (b > 1 ? `<br><span class="muted">то же самое: ${Array(b).fill(a).join(' + ')} = ${a * b}</span>` : '')
+      : `Периметр — длина всей рамки: <b>P = ${a} + ${b} + ${a} + ${b} = (${a} + ${b}) · 2 = ${2 * (a + b)} см</b>` + (a === b ? `<br>Это квадрат: P = ${a} · 4 = ${4 * a} см` : '');
+  }
+  $('gr-a').oninput = $('gr-b').oninput = () => { task = null; $('gr-qrow').style.display = 'none'; fb('gr-fb', null); draw(); };
+  $('gr-task').onclick = () => {
+    const a = rnd(2, 12), b = rnd(2, 8), kind = pick(['s', 'p', 's', 'p', 'side']);
+    $('gr-a').value = a; $('gr-b').value = b;
+    task = { a, b, kind };
+    if (kind === 'side') { task.ans = b; $('gr-q').innerHTML = `Площадь прямоугольника ${a * b} см², длина ${a} см. Какая ширина (см)?`; }
+    else { task.ans = kind === 's' ? a * b : 2 * (a + b); $('gr-q').innerHTML = kind === 's' ? 'Найди площадь (см²):' : 'Найди периметр (см):'; }
+    mode = kind === 'p' ? 'p' : 's';
+    $('gr-mode').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.v === mode));
+    $('gr-qrow').style.display = ''; $('gr-ans').value = ''; fb('gr-fb', null); draw(); $('gr-ans').focus();
+  };
+  const check = () => {
+    if (!task) return;
+    const ok = +$('gr-ans').value === task.ans;
+    fb('gr-fb', ok, ok ? 'Верно!' : `Нет, ответ ${task.ans}.` + (task.kind === 'side' ? ` Ширину находим делением: ${task.a * task.b} : ${task.a} = ${task.b}.` : ''));
+    task = null; draw();
+  };
+  $('gr-check').onclick = check; onEnter('gr-ans', check);
+  draw();
+})();
+
+/* ---------- 7. Умножение ---------- */
+(function () {
+  let view = 'g';
+  seg('mu-view', v => { view = v; draw(); });
+  const colors = ['#3b82f6', '#f97316', '#22c55e', '#a855f7', '#ef4444', '#eab308', '#06b6d4', '#ec4899', '#84cc16', '#64748b'];
+  function draw() {
+    const a = +$('mu-a').value, b = +$('mu-b').value;
+    $('mu-av').textContent = a; $('mu-bv').textContent = b;
+    const svg = $('mu-svg'); svg.innerHTML = '';
+    if (view === 'g') {
+      const perRow = 5, gw = 128, gh = 110;
+      svg.setAttribute('viewBox', `0 0 700 ${Math.max(140, Math.ceil(Math.max(b, 1) / perRow) * (gh + 14) + 10)}`);
+      for (let g = 0; g < b; g++) {
+        const gx = 10 + (g % perRow) * (gw + 10), gy = 10 + Math.floor(g / perRow) * (gh + 14);
+        el('rect', { x: gx, y: gy, width: gw, height: gh, rx: 14, fill: '#fff', stroke: colors[g], 'stroke-width': 2 }, svg);
+        for (let i = 0; i < a; i++) el('circle', { cx: gx + 20 + (i % 5) * 22, cy: gy + 30 + Math.floor(i / 5) * 28, r: 9, fill: colors[g] }, svg);
+        el('text', { x: gx + gw / 2, y: gy + gh - 10, 'text-anchor': 'middle', 'font-size': 14, fill: '#667085' }, svg, `${g + 1}-й раз`);
+      }
+      if (b === 0) el('text', { x: 350, y: 130, 'text-anchor': 'middle', 'font-size': 20, fill: '#667085' }, svg, 'Ни одной группы: взяли 0 раз');
+    } else {
+      const s = Math.min(38, 560 / Math.max(a, 1));
+      svg.setAttribute('viewBox', `0 0 700 ${Math.max(80, b * s + 20)}`);
+      for (let j = 0; j < b; j++) for (let i = 0; i < a; i++) el('circle', { cx: 40 + i * s, cy: 20 + j * s, r: s * 0.36, fill: colors[j] }, svg);
+      for (let j = 0; j < b; j++) el('text', { x: 40 + a * s, y: 25 + j * s, 'font-size': 13, fill: '#667085' }, svg, `ряд ${j + 1}: ${a}`);
+    }
+    const sum = b === 0 ? '' : b <= 10 ? Array(b).fill(a).join(' + ') : '';
+    let txt = `<span class="m">${a} · ${b}</span> — «по ${a} взять ${b} ${plural(b, 'раз', 'раза', 'раз')}»: `;
+    if (b === 0) txt += `<span class="m">${a} · 0 = 0</span> — ни разу не взяли, значит, ничего нет.`;
+    else if (b === 1) txt += `<span class="m">${a} · 1 = ${a}</span> — взяли один раз, число не изменилось.`;
+    else txt += `<span class="m">${sum} = ${a * b}</span>`;
+    txt += `<br>Множители: ${a} и ${b}, произведение: ${a * b}.`;
+    if (a === 0 && b > 0) txt += ` Складываем нули: ${sum} = 0, поэтому 0 · ${b} = 0.`;
+    $('mu-out').innerHTML = txt;
+  }
+  $('mu-a').oninput = $('mu-b').oninput = draw;
+  $('mu-rot').onclick = () => {
+    const a = $('mu-a').value; $('mu-a').value = $('mu-b').value; $('mu-b').value = a; draw();
+    $('mu-out').innerHTML += `<br><b>Повернули:</b> групп и чисел в группе поменялось местами, а всего точек столько же. Значит, <span class="m">${$('mu-b').value} · ${$('mu-a').value} = ${$('mu-a').value} · ${$('mu-b').value}</span>.`;
+  };
+  draw();
+})();
+
+/* ---------- 8. Деление: раздаём конфеты ---------- */
+(function () {
+  let mode = 'eq', timer = null;
+  seg('dv-mode', v => { mode = v; $('dv-klab').textContent = v === 'eq' ? 'Тарелок' : 'По сколько в пакет'; prep(); });
+  function layout(n, k) {
+    const q = Math.floor(n / k), r = n % k;
+    const C = mode === 'eq' ? k : q;
+    const perRow = Math.min(Math.max(C, 1), mode === 'eq' ? 8 : 10);
+    const rows = Math.max(1, Math.ceil(C / perRow));
+    const w = 540 / perRow - 8, cols = Math.max(1, Math.floor((w - 8) / 15));
+    const inside = mode === 'eq' ? q : k;
+    const h = Math.min(210 / rows - 8, Math.max(34, Math.ceil(inside / cols) * 15 + 14));
+    return { q, r, C, perRow, w, h };
+  }
+  function prep() {
+    clearInterval(timer);
+    const n = +$('dv-n').value, k = +$('dv-k').value;
+    $('dv-nv').textContent = n; $('dv-kv').textContent = k;
+    const svg = $('dv-svg'); svg.innerHTML = '';
+    const L = layout(n, k);
+    const rowsC = Math.max(1, Math.ceil(L.C / L.perRow));
+    svg.setAttribute('viewBox', `0 0 720 ${Math.max(40 + Math.ceil(n / 6) * 18, 20 + rowsC * (L.h + 8))}`);
+    el('text', { x: 75, y: 16, 'text-anchor': 'middle', 'font-size': 13, fill: '#667085' }, svg, 'кучка');
+    for (let c = 0; c < L.C; c++) {
+      const x = 170 + (c % L.perRow) * (L.w + 8), y = 10 + Math.floor(c / L.perRow) * (L.h + 8);
+      el(mode === 'eq' ? 'ellipse' : 'rect', mode === 'eq' ? { cx: x + L.w / 2, cy: y + L.h / 2, rx: L.w / 2, ry: L.h / 2, fill: '#f8fafc', stroke: '#94a3b8' } : { x, y, width: L.w, height: L.h, rx: 8, fill: '#fef3c7', stroke: '#d97706' }, svg);
+    }
+    const candies = [];
+    for (let i = 0; i < n; i++) {
+      const c = el('circle', { r: 7, fill: pick(['#ef4444', '#f97316', '#a855f7', '#22c55e', '#3b82f6']), stroke: '#fff', 'stroke-width': 1.5 }, svg);
+      c.style.transition = 'transform .35s'; c.setAttribute('cx', 0); c.setAttribute('cy', 0);
+      c.style.transform = `translate(${25 + (i % 6) * 18}px, ${32 + Math.floor(i / 6) * 18}px)`;
+      candies.push(c);
+    }
+    $('dv-out').innerHTML = mode === 'eq' ? `Раздаём ${n} конфет поровну на ${k} ${plural(k, 'тарелку', 'тарелки', 'тарелок')}: кладём по одной на каждую по кругу.`
+      : `Раскладываем ${n} конфет по ${k} в пакет: каждый пакет наполняем целиком.`;
+    return { svg, L, candies, n, k };
+  }
+  function go() {
+    const { L, candies, n, k } = prep();
+    const slot = (c, idx) => {
+      const x = 170 + (c % L.perRow) * (L.w + 8), y = 10 + Math.floor(c / L.perRow) * (L.h + 8);
+      const cols = Math.max(1, Math.floor((L.w - 8) / 15));
+      return [x + 10 + (idx % cols) * 15, y + 12 + Math.floor(idx / cols) * 15];
+    };
+    const order = [];
+    if (mode === 'eq') { for (let round = 0; round < L.q; round++) for (let c = 0; c < k; c++) order.push([c, round]); }
+    else { for (let c = 0; c < L.q; c++) for (let i = 0; i < k; i++) order.push([c, i]); }
+    let i = 0;
+    timer = setInterval(() => {
+      if (i >= order.length) {
+        clearInterval(timer);
+        for (let j = order.length; j < n; j++) candies[j].setAttribute('stroke', '#b42318'), candies[j].setAttribute('stroke-width', 3);
+        const rem = L.r ? ` (ост. ${L.r})` : '';
+        let t = mode === 'eq' ? `На каждой тарелке по <b>${L.q}</b>.` : `Получилось <b>${L.q}</b> ${plural(L.q, 'пакет', 'пакета', 'пакетов')}.`;
+        t += `<br><span class="m">${n} : ${k} = ${L.q}${rem}</span>`;
+        if (L.r) t += `<br>Осталось ${L.r} ${plural(L.r, 'конфета', 'конфеты', 'конфет')} (обведены красным): ${mode === 'eq' ? 'на все тарелки их уже не хватит' : 'на полный пакет не хватает'}. Остаток ${L.r} меньше делителя ${k}. Проверка: ${k} · ${L.q} + ${L.r} = ${n}.`;
+        else t += `<br>Проверка умножением: ${mode === 'eq' ? `${L.q} · ${k}` : `${k} · ${L.q}`} = ${n}.`;
+        $('dv-out').innerHTML = t; return;
+      }
+      const [c, idx] = order[i]; const [x, y] = slot(c, idx);
+      candies[i].style.transform = `translate(${x}px, ${y}px)`; i++;
+    }, Math.max(60, 2400 / Math.max(n, 1)));
+  }
+  $('dv-n').oninput = $('dv-k').oninput = prep;
+  $('dv-go').onclick = go;
+  prep();
+})();
+
+/* ---------- 9. Уравнения ---------- */
+const EQ_RULES = {
+  'слагаемое': 'Чтобы найти неизвестное слагаемое, надо из суммы вычесть известное слагаемое.',
+  'уменьшаемое': 'Чтобы найти уменьшаемое, надо к вычитаемому прибавить разность.',
+  'вычитаемое': 'Чтобы найти вычитаемое, надо из уменьшаемого вычесть разность.',
+  'множитель': 'Чтобы найти неизвестный множитель, надо произведение разделить на известный множитель.',
+  'делимое': 'Чтобы найти делимое, надо делитель умножить на частное.',
+  'делитель': 'Чтобы найти делитель, надо делимое разделить на частное.'
+};
+function genEq(level) {
+  const kinds = level === 1 ? ['x+a', 'a+x', 'x-a', 'a-x'] : level === 2 ? ['x*a', 'a*x', 'x/a', 'a/x'] : ['x+a', 'a+x', 'x-a', 'a-x', 'x*a', 'a*x', 'x/a', 'a/x'];
+  const k = pick(kinds); let x, a, b, text, what, sol;
+  if (k === 'x+a' || k === 'a+x') { x = rnd(5, 70); a = rnd(5, 60); b = x + a; text = k === 'x+a' ? `x + ${a} = ${b}` : `${a} + x = ${b}`; what = 'слагаемое'; sol = `x = ${b} − ${a}`; }
+  if (k === 'x-a') { a = rnd(5, 50); b = rnd(5, 50); x = a + b; text = `x − ${a} = ${b}`; what = 'уменьшаемое'; sol = `x = ${a} + ${b}`; }
+  if (k === 'a-x') { x = rnd(5, 50); b = rnd(5, 50); a = x + b; text = `${a} − x = ${b}`; what = 'вычитаемое'; sol = `x = ${a} − ${b}`; }
+  if (k === 'x*a' || k === 'a*x') { x = rnd(2, 9); a = rnd(2, 9); b = x * a; text = k === 'x*a' ? `x · ${a} = ${b}` : `${a} · x = ${b}`; what = 'множитель'; sol = `x = ${b} : ${a}`; }
+  if (k === 'x/a') { a = rnd(2, 9); b = rnd(2, 9); x = a * b; text = `x : ${a} = ${b}`; what = 'делимое'; sol = `x = ${a} · ${b}`; }
+  if (k === 'a/x') { x = rnd(2, 9); b = rnd(2, 9); a = x * b; text = `${a} : x = ${b}`; what = 'делитель'; sol = `x = ${a} : ${b}`; }
+  return { k, x, a, b, text, what, sol, check: text.replace('x', x) };
+}
+(function () {
+  const sc = scorer('eq-score'); let lvl = 1, cur;
+  $('eq-what').innerHTML += Object.keys(EQ_RULES).map(k => `<option>${k}</option>`).join('');
+  seg('eq-lvl', v => { lvl = +v; make(); });
+  function scheme() {
+    const svg = $('eq-svg'); svg.innerHTML = ''; const { k, a, b } = cur;
+    const bar = (x, w, fill, label) => { el('rect', { x, y: 40, width: w, height: 30, fill, stroke: '#334155' }, svg); el('text', { x: x + w / 2, y: 61, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 700 }, svg, label); };
+    const brace = (x1, x2, label, up) => {
+      const y = up ? 34 : 76, d = up ? -10 : 10;
+      el('path', { d: `M${x1} ${y} q0 ${d} 10 ${d} H${(x1 + x2) / 2 - 8} q8 0 8 ${d} q0 ${-d} 8 ${-d} H${x2 - 10} q10 0 10 ${-d}`, fill: 'none', stroke: '#334155' }, svg);
+      el('text', { x: (x1 + x2) / 2, y: up ? y + 2 * d - 4 : y + 2 * d + 14, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 700 }, svg, label);
+    };
+    const L = 40, W = 560;
+    if (['x+a', 'a+x', 'x-a', 'a-x'].includes(k)) {
+      let p1, p2, whole;
+      if (k === 'x+a') { p1 = 'x'; p2 = a; whole = cur.b; }
+      if (k === 'a+x') { p1 = a; p2 = 'x'; whole = cur.b; }
+      if (k === 'x-a') { p1 = a; p2 = b; whole = 'x'; }
+      if (k === 'a-x') { p1 = 'x'; p2 = b; whole = a; }
+      const v1 = k === 'x+a' || k === 'a-x' ? cur.x : (k === 'x-a' ? a : a);
+      const tot = k === 'x-a' ? cur.x : (k === 'a-x' ? a : cur.b);
+      const w1 = Math.max(60, Math.min(W - 60, W * v1 / tot));
+      bar(L, w1, p1 === 'x' ? '#fde68a' : '#bfdbfe', p1); bar(L + w1, W - w1, p2 === 'x' ? '#fde68a' : '#fed7aa', p2);
+      brace(L, L + W, whole === 'x' ? 'x (целое)' : `${whole} (целое)`, false);
+      el('text', { x: L, y: 20, 'font-size': 13, fill: '#667085' }, svg, k.includes('-') ? 'уменьшаемое = целое; вычитаемое и разность — части' : 'сумма = целое; слагаемые — части');
+    } else {
+      // множитель/деление: n равных частей
+      let n, part, whole, note;
+      if (k === 'x*a') { n = a; part = 'x'; whole = cur.b; note = `по x взяли ${a} раз`; }
+      if (k === 'a*x') { n = 4; part = a; whole = cur.b; note = `по ${a} взяли x раз`; }
+      if (k === 'x/a') { n = a; part = b; whole = 'x'; note = `x разделили на ${a} равных частей, в каждой ${b}`; }
+      if (k === 'a/x') { n = 4; part = b; whole = a; note = `${a} разделили на x равных частей, в каждой ${b}`; }
+      const w = W / n;
+      for (let i = 0; i < n; i++) bar(L + i * w, w, '#bfdbfe', ((k === 'a*x' || k === 'a/x') && i === n - 1) ? '…' : part);
+      brace(L, L + W, whole === 'x' ? 'x (целое)' : `${whole} (целое)`, false);
+      el('text', { x: L, y: 20, 'font-size': 13, fill: '#667085' }, svg, note + (k === 'a*x' || k === 'a/x' ? ' (сколько частей — неизвестно)' : ''));
+    }
+  }
+  function make() { cur = genEq(lvl); $('eq-q').textContent = cur.text; $('eq-ans').value = ''; $('eq-what').value = ''; fb('eq-fb', null); scheme(); }
+  const check = () => {
+    const w = $('eq-what').value, v = +$('eq-ans').value;
+    const ok = w === cur.what && v === cur.x;
+    sc.add(ok);
+    let msg = ok ? 'Верно! ' : '';
+    if (w !== cur.what) msg += `Неизвестно <b>${cur.what}</b>. `;
+    msg += EQ_RULES[cur.what] + ` <span class="m">${cur.sol}</span>, <span class="m">x = ${cur.x}</span>. Проверка: <span class="m">${cur.check}</span> — верно.`;
+    fb('eq-fb', ok, msg);
+  };
+  $('eq-check').onclick = check; onEnter('eq-ans', check);
+  $('eq-help').onclick = () => (fb('eq-fb', true, `Подсказка: здесь неизвестно <b>${cur.what}</b>. ${EQ_RULES[cur.what]}`));
+  $('eq-new').onclick = make; make();
+})();
+</script>
+<script>
+"use strict";
+/* ---------- 10. Таблица умножения ---------- */
+function tabTip(a, b) {
+  const big = Math.max(a, b), oth = a === big ? b : a;
+  const T = (x, y) => x * y;
+  if (a === 9 || b === 9) { const o = a === 9 ? b : a; return `9 · ${o} = 10 · ${o} − ${o} = ${10 * o} − ${o} = ${9 * o}`; }
+  if (a === 5 || b === 5) { const o = a === 5 ? b : a; return `5 · ${o} — половина от 10 · ${o}: ${10 * o} : 2 = ${5 * o}`; }
+  if (a === 4 || b === 4) { const o = a === 4 ? b : a; return `4 · ${o} — удвоить дважды: ${o} → ${2 * o} → ${4 * o}`; }
+  if (a === 8 || b === 8) { const o = a === 8 ? b : a; return `8 · ${o} — удвоить три раза: ${o} → ${2 * o} → ${4 * o} → ${8 * o}`; }
+  if (a === 6 || b === 6) { const o = a === 6 ? b : a; return `6 · ${o} = 5 · ${o} + ${o} = ${5 * o} + ${o} = ${6 * o}`; }
+  if (a === 7 || b === 7) { const o = a === 7 ? b : a; return `7 · ${o} = 5 · ${o} + 2 · ${o} = ${5 * o} + ${2 * o} = ${7 * o}`; }
+  if (a === 3 || b === 3) { const o = a === 3 ? b : a; return `3 · ${o} = 2 · ${o} + ${o} = ${2 * o} + ${o} = ${3 * o}`; }
+  return `${a} · ${b} = ${T(a, b)}`;
+}
+(function () {
+  const KEY = 'peterson2-tab';
+  let stats = {}; try { stats = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { stats = {}; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(stats)); } catch (e) {} };
+  const key = (a, b) => `${Math.min(a, b)}x${Math.max(a, b)}`;
+  const level = k => { const s = stats[k]; if (!s) return 0; if (s.w && !s.c) return 1; return Math.min(4, 1 + s.c); };
+  const sel = new Set([2, 3, 4, 5, 6, 7, 8, 9]);
+  $('tb-sel').innerHTML = [2, 3, 4, 5, 6, 7, 8, 9].map(n => `<label style="margin-right:4px"><input type="checkbox" value="${n}" checked>${n}</label>`).join('');
+  $('tb-sel').querySelectorAll('input').forEach(c => c.onchange = () => { c.checked ? sel.add(+c.value) : sel.delete(+c.value); if (!sel.size) { sel.add(+c.value); c.checked = true; } next(); });
+  let kind = 'm'; seg('tb-kind', v => { kind = v; next(); });
+  const sc = scorer('tb-score');
+  let cur = null, t0 = 0;
+  function map() {
+    let h = '<tr><th>·</th>' + [2, 3, 4, 5, 6, 7, 8, 9].map(n => `<th>${n}</th>`).join('') + '</tr>';
+    for (let a = 2; a <= 9; a++) {
+      h += `<tr><th>${a}</th>`;
+      for (let b = 2; b <= 9; b++) h += `<td class="k${level(key(a, b))} ${cur && ((cur.a === a && cur.b === b) || (cur.a === b && cur.b === a)) ? 'hl' : ''}">${level(key(a, b)) >= 3 ? a * b : ''}</td>`;
+      h += '</tr>';
+    }
+    $('tb-map').innerHTML = h;
+  }
+  function next() {
+    const cols = [...sel];
+    // выбираем с весами: незнакомые и ошибочные чаще
+    const cands = [];
+    cols.forEach(a => { for (let b = 2; b <= 9; b++) { const l = level(key(a, b)); const w = [4, 6, 3, 2, 1][l]; for (let i = 0; i < w; i++) cands.push([a, b]); } });
+    let [a, b] = pick(cands);
+    if (cur && cands.length > 8) for (let i = 0; i < 5 && a === cur.a && b === cur.b; i++) [a, b] = pick(cands);
+    if (Math.random() < 0.5) [a, b] = [b, a];
+    const div = kind === 'd' || (kind === 'md' && Math.random() < 0.5);
+    cur = { a, b, div, ans: div ? b : a * b };
+    $('tb-q').textContent = div ? `${a * b} : ${a} = ?` : `${a} · ${b} = ?`;
+    $('tb-ans').value = ''; $('tb-ans').focus({ preventScroll: true }); t0 = Date.now(); map();
+  }
+  function check() {
+    if (!cur || $('tb-ans').value === '') return;
+    const ok = +$('tb-ans').value === cur.ans, k = key(cur.a, cur.b), s = stats[k] || { c: 0, w: false };
+    const fast = Date.now() - t0 < 5000;
+    if (ok) { s.c = fast ? s.c + 1 : Math.max(1, Math.min(s.c, 1)); s.w = false; } else { s.c = 0; s.w = true; }
+    stats[k] = s; save(); sc.add(ok);
+    const fact = `${cur.a} · ${cur.b} = ${cur.a * cur.b}`;
+    fb('tb-fb', ok, ok ? `Верно${fast ? '' : ', но не спеша (больше 5 секунд)'}. ${cur.div ? 'Потому что ' + fact + '.' : ''}` : `Нет: ${cur.div ? `${cur.a * cur.b} : ${cur.a} = ${cur.b}, потому что ${fact}` : fact}. Как вывести: ${tabTip(cur.a, cur.b)}.`);
+    next();
+  }
+  $('tb-check').onclick = check; onEnter('tb-ans', check);
+  $('tb-reset').onclick = () => { stats = {}; save(); map(); };
+  next(); $('tb-ans').blur();
+})();
+
+/* ---------- 11. На сколько и во сколько ---------- */
+(function () {
+  let task = null;
+  function draw() {
+    const b = +$('cp-b').value, k = +$('cp-k').value, big = b * k;
+    $('cp-bv').textContent = b; $('cp-kv').textContent = k;
+    const svg = $('cp-svg'); svg.innerHTML = '';
+    const u = Math.min(40, 560 / big), X = 110;
+    el('text', { x: 10, y: 38, 'font-size': 15 }, svg, `Большее: ${big}`);
+    for (let i = 0; i < k; i++) el('rect', { x: X + i * b * u, y: 20, width: b * u, height: 28, fill: i % 2 ? '#93c5fd' : '#bfdbfe', stroke: '#1d4ed8' }, svg), el('text', { x: X + i * b * u + b * u / 2, y: 40, 'text-anchor': 'middle', 'font-size': 13 }, svg, b);
+    el('text', { x: 10, y: 88, 'font-size': 15 }, svg, `Меньшее: ${b}`);
+    el('rect', { x: X, y: 70, width: b * u, height: 28, fill: '#fed7aa', stroke: '#c2410c' }, svg);
+    if (k > 1) {
+      el('rect', { x: X + b * u, y: 70, width: (big - b) * u, height: 28, fill: 'none', stroke: '#b42318', 'stroke-dasharray': '5 4' }, svg);
+      el('text', { x: X + b * u + (big - b) * u / 2, y: 90, 'text-anchor': 'middle', 'font-size': 14, fill: '#b42318' }, svg, `не хватает ${big - b}`);
+    }
+    el('text', { x: X, y: 130, 'font-size': 14, fill: '#667085' }, svg, `Короткая полоска укладывается в длинной ${k} ${plural(k, 'раз', 'раза', 'раз')}.`);
+    $('cp-out').innerHTML = `<b>Во сколько раз</b> больше: <span class="m">${big} : ${b} = ${k}</span> (в ${k} ${plural(k, 'раз', 'раза', 'раз')}).<br><b>На сколько</b> больше: <span class="m">${big} − ${b} = ${big - b}</span>.`;
+  }
+  $('cp-b').oninput = $('cp-k').oninput = draw;
+  $('cp-task').onclick = () => {
+    const b = rnd(2, 9), k = rnd(2, 6), big = b * k, t = rnd(0, 4);
+    const nm = pick([['Маши', 'Пети'], ['Оли', 'Димы'], ['Ани', 'Миши']]), I = pick(ITEMS), it = n => itf(I, n), its = itf(I, 5);
+    const Q = [
+      [`У ${nm[0]} ${b} ${it(b)}, а у ${nm[1]} в ${k} ${rz(k)} больше. Сколько ${its} у ${nm[1]}?`, big],
+      [`У ${nm[0]} ${big} ${it(big)}, а у ${nm[1]} в ${k} ${rz(k)} меньше. Сколько ${its} у ${nm[1]}?`, b],
+      [`У ${nm[0]} ${big} ${it(big)}, у ${nm[1]} ${b}. Во сколько раз у ${nm[0]} больше?`, k],
+      [`У ${nm[0]} ${big} ${it(big)}, у ${nm[1]} ${b}. На сколько у ${nm[0]} больше?`, big - b],
+      [`У ${nm[0]} ${big} ${it(big)}, это в ${k} ${rz(k)} больше, чем у ${nm[1]}. Сколько ${its} у ${nm[1]}?`, b]
+    ];
+    task = { ans: Q[t][1], b, k };
+    $('cp-q').innerHTML = Q[t][0]; $('cp-qrow').style.display = ''; $('cp-ans').value = ''; fb('cp-fb', null); $('cp-ans').focus();
+  };
+  const check = () => {
+    if (!task) return; const ok = +$('cp-ans').value === task.ans;
+    $('cp-b').value = task.b; $('cp-k').value = task.k; draw();
+    fb('cp-fb', ok, ok ? 'Верно! Посмотрите на полоски.' : `Ответ: ${task.ans}. Посмотрите на полоски: где большее, где меньшее, какое действие нужно?`);
+  };
+  $('cp-check').onclick = check; onEnter('cp-ans', check);
+  draw();
+})();
+
+/* ---------- 12. Циркуль ---------- */
+(function () {
+  const svg = $('ci-svg'), U = 22, O = 150;
+  function draw(anim) {
+    const r = +$('ci-r').value; $('ci-rv').textContent = r;
+    svg.innerHTML = '';
+    for (let i = -6; i <= 6; i++) { el('line', { x1: O + i * U, y1: 0, x2: O + i * U, y2: 300, stroke: '#eef2f7' }, svg); el('line', { x1: 0, y1: O + i * U, x2: 300, y2: O + i * U, stroke: '#eef2f7' }, svg); }
+    const R = r * U;
+    const circ = el('circle', { cx: O, cy: O, r: R, fill: anim ? 'none' : '#dbeafe88', stroke: '#1d4ed8', 'stroke-width': 3 }, svg);
+    el('line', { x1: O, y1: O, x2: O + R, y2: O, stroke: '#ea580c', 'stroke-width': 3 }, svg);
+    el('line', { x1: O - R, y1: O + 0.01, x2: O + R, y2: O, stroke: '#16a34a', 'stroke-width': 2, 'stroke-dasharray': '6 4', transform: `rotate(-50 ${O} ${O})` }, svg);
+    el('circle', { cx: O, cy: O, r: 4 }, svg); el('text', { x: O - 16, y: O + 18, 'font-size': 14 }, svg, 'O');
+    el('text', { x: O + R / 2, y: O - 6, 'text-anchor': 'middle', 'font-size': 13, fill: '#c2410c' }, svg, `r = ${r} см`);
+    $('ci-out').innerHTML = `Радиус <b>${r} см</b> (оранжевый), диаметр <b>${2 * r} см</b> (зелёный пунктир) — это два радиуса.`;
+    if (anim) {
+      const L = 2 * Math.PI * R; circ.setAttribute('stroke-dasharray', L); circ.setAttribute('stroke-dashoffset', L);
+      circ.setAttribute('transform', `rotate(0 ${O} ${O})`);
+      const pen = el('line', { x1: O, y1: O, x2: O + R, y2: O, stroke: '#475569', 'stroke-width': 4 }, svg);
+      const t0 = performance.now();
+      const f = (t) => {
+        const p = Math.min(1, (t - t0) / 1600);
+        circ.setAttribute('stroke-dashoffset', L * (1 - p));
+        const ang = p * 2 * Math.PI; pen.setAttribute('x2', O + R * Math.cos(ang)); pen.setAttribute('y2', O + R * Math.sin(ang));
+        if (p < 1) requestAnimationFrame(f); else { pen.remove(); circ.setAttribute('fill', '#dbeafe88'); }
+      };
+      requestAnimationFrame(f);
+    }
+  }
+  $('ci-r').oninput = () => draw(false); $('ci-draw').onclick = () => draw(true); draw(false);
+})();
+
+/* ---------- 13. Объём ---------- */
+(function () {
+  const svg = $('vo-svg'), s = 26;
+  const cs = Math.cos(Math.PI / 6) * s, sn = Math.sin(Math.PI / 6) * s;
+  let cx = 210, cy = 150;
+  const P = (x, y, z) => [cx + (x - y) * cs, cy + (x + y) * sn - z * s];
+  const poly = (pts, fill) => el('polygon', { points: pts.map(p => p.join(',')).join(' '), fill, stroke: '#1e3a8a', 'stroke-width': 1 }, svg);
+  function draw() {
+    const a = +$('vo-a').value, b = +$('vo-b').value, c = +$('vo-c').value;
+    $('vo-av').textContent = a; $('vo-bv').textContent = b; $('vo-cv').textContent = c;
+    svg.innerHTML = '';
+    cx = 210 + (b - a) * cs / 2; cy = 150 + (c * s - (a + b) * sn) / 2;
+    const cubes = [];
+    for (let z = 0; z < c; z++) for (let y = 0; y < b; y++) for (let x = 0; x < a; x++) cubes.push([x, y, z]);
+    cubes.sort((p, q) => (p[2] - q[2]) || ((p[0] + p[1]) - (q[0] + q[1])));
+    const layerCol = ['#93c5fd', '#86efac', '#fde68a', '#fdba74', '#f9a8d4'];
+    cubes.forEach(([x, y, z]) => {
+      const col = layerCol[z];
+      poly([P(x, y, z + 1), P(x + 1, y, z + 1), P(x + 1, y + 1, z + 1), P(x, y + 1, z + 1)], col);              // верх
+      poly([P(x + 1, y, z), P(x + 1, y + 1, z), P(x + 1, y + 1, z + 1), P(x + 1, y, z + 1)], shade(col, .82)); // правая
+      poly([P(x, y + 1, z), P(x + 1, y + 1, z), P(x + 1, y + 1, z + 1), P(x, y + 1, z + 1)], shade(col, .68)); // левая
+    });
+    $('vo-out').innerHTML = `В одном слое ${a} · ${b} = ${a * b} ${plural(a * b, 'кубик', 'кубика', 'кубиков')}, слоёв ${c}.<br><b>V = ${a} · ${b} · ${c} = ${a * b * c} см³</b>`;
+  }
+  function shade(hex, k) { const n = parseInt(hex.slice(1), 16); const r = (n >> 16) * k, g = ((n >> 8) & 255) * k, b = (n & 255) * k; return `rgb(${r | 0},${g | 0},${b | 0})`; }
+  $('vo-a').oninput = $('vo-b').oninput = $('vo-c').oninput = draw; draw();
+})();
+
+/* ---------- 14. Распределительное свойство ---------- */
+(function () {
+  function draw() {
+    const a = +$('ds-a').value, b = +$('ds-b').value, c = +$('ds-c').value;
+    $('ds-av').textContent = a; $('ds-bv').textContent = b; $('ds-cv').textContent = c;
+    const svg = $('ds-svg'); svg.innerHTML = '';
+    const u = Math.min(18, 600 / (a + b), 170 / c), X = 50, Y = 20;
+    const grid = (x0, w, fill) => { for (let j = 0; j < c; j++) for (let i = 0; i < w; i++) el('rect', { x: x0 + i * u, y: Y + j * u, width: u, height: u, fill, stroke: '#ffffff', 'stroke-width': 0.6 }, svg); };
+    grid(X, a, '#60a5fa'); grid(X + a * u, b, '#fb923c');
+    el('rect', { x: X, y: Y, width: (a + b) * u, height: c * u, fill: 'none', stroke: '#1f2328', 'stroke-width': 2 }, svg);
+    el('line', { x1: X + a * u, y1: Y - 6, x2: X + a * u, y2: Y + c * u + 6, stroke: '#1f2328', 'stroke-width': 2, 'stroke-dasharray': '5 3' }, svg);
+    el('text', { x: X + a * u / 2, y: Y + c * u + 20, 'text-anchor': 'middle', 'font-size': 15, fill: '#1d4ed8', 'font-weight': 700 }, svg, a);
+    el('text', { x: X + a * u + b * u / 2, y: Y + c * u + 20, 'text-anchor': 'middle', 'font-size': 15, fill: '#c2410c', 'font-weight': 700 }, svg, b);
+    el('text', { x: X - 8, y: Y + c * u / 2 + 5, 'text-anchor': 'end', 'font-size': 15, 'font-weight': 700 }, svg, c);
+    $('ds-out').innerHTML = `Весь прямоугольник: <span class="m">(${a} + ${b}) · ${c} = ${a + b} · ${c} = ${(a + b) * c}</span><br>По частям: <span class="m"><span style="color:#1d4ed8">${a} · ${c}</span> + <span style="color:#c2410c">${b} · ${c}</span> = ${a * c} + ${b * c} = ${(a + b) * c}</span>` +
+      (a % 10 === 0 && b < 10 ? `<br><span class="muted">Так считают ${a + b} · ${c} в уме: десятки отдельно, единицы отдельно.</span>` : '');
+  }
+  $('ds-a').oninput = $('ds-b').oninput = $('ds-c').oninput = draw; draw();
+})();
+
+/* ---------- 15. Подбор частного ---------- */
+(function () {
+  let d, q;
+  function make() { d = rnd(11, 39); if (d % 10 === 0) d++; q = rnd(2, Math.floor(99 / d)); $('gu-q').textContent = `${d * q} : ${d} = ?`; $('gu-log').innerHTML = `<span class="muted">Прикидка: ${d} ≈ ${Math.round(d / 10) * 10}, ${d * q} ≈ ${Math.round(d * q / 10) * 10}.</span><br>`; $('gu-ans').value = ''; }
+  const tr = () => {
+    const v = +$('gu-ans').value; if (!v) return;
+    const p = d * v;
+    $('gu-log').innerHTML += `${d} · ${v} = ${p} — ` + (p === d * q ? `<b class="ok" style="color:#067647">подходит! ${d * q} : ${d} = ${v}</b>` : p < d * q ? 'мало, берём больше' : 'много, берём меньше') + '<br>';
+    $('gu-ans').value = '';
+  };
+  $('gu-try').onclick = tr; onEnter('gu-ans', tr); $('gu-new').onclick = make; make();
+})();
+
+/* ---------- 16. Деление с остатком ---------- */
+(function () {
+  const sc = scorer('rm-score'); let n, k;
+  function make() { k = rnd(2, 9); n = k * rnd(0, 9) + rnd(1, k - 1); $('rm-q').textContent = `${n} : ${k} = ? (ост. ?)`; $('rm-a1').value = $('rm-a2').value = ''; fb('rm-fb', null); }
+  const check = () => {
+    const q = Math.floor(n / k), r = n % k, a1 = +$('rm-a1').value, a2 = +$('rm-a2').value, ok = a1 === q && a2 === r;
+    sc.add(ok);
+    let m = ok ? 'Верно! ' : '';
+    if (!ok && a2 >= k) m += `Остаток ${a2} не меньше делителя ${k} — можно было взять ещё. `;
+    m += `Ближайшее меньшее число, которое делится на ${k}: ${q * k}. ${q * k} : ${k} = ${q}, остаток ${n} − ${q * k} = ${r}. Проверка: ${k} · ${q} + ${r} = ${n}.`;
+    fb('rm-fb', ok, m);
+  };
+  $('rm-check').onclick = check; onEnter('rm-a2', check); $('rm-new').onclick = make; make();
+})();
+
+/* ---------- 17. Единицы ---------- */
+function genUnits(kind) {
+  if (kind === 'len') {
+    const t = rnd(0, 8);
+    switch (t) {
+      case 0: { const m = rnd(1, 9), c = rnd(1, 99); return { q: `${m} м ${c} см = ? см`, a: m * 100 + c, u: 'см' }; }
+      case 1: { const c = rnd(1, 9), mm = rnd(1, 9); return { q: `${c} см ${mm} мм = ? мм`, a: c * 10 + mm, u: 'мм' }; }
+      case 2: { const k = rnd(2, 9); return { q: `${k} км = ? м`, a: k * 1000, u: 'м' }; }
+      case 3: { const d = rnd(2, 9); return { q: `${d * 10} см = ? дм`, a: d, u: 'дм' }; }
+      case 4: { const c = rnd(2, 9); return { q: `${c * 10} мм = ? см`, a: c, u: 'см' }; }
+      case 5: { const c = rnd(5, 95); return { q: `1 м − ${c} см = ? см`, a: 100 - c, u: 'см' }; }
+      case 6: { const d = rnd(1, 9), c = rnd(1, 9); return { q: `${d} дм ${c} см = ? см`, a: d * 10 + c, u: 'см' }; }
+      case 7: { const k = rnd(1, 4), m = rnd(1, 9) * 100; return { q: `${k} км ${m} м = ? м`, a: k * 1000 + m, u: 'м' }; }
+      default: { const m = rnd(2, 9); return { q: `${m} м = ? дм`, a: m * 10, u: 'дм' }; }
+    }
+  }
+  const t = rnd(0, 5);
+  switch (t) {
+    case 0: { const h = rnd(2, 5); return { q: `${h} ч = ? мин`, a: h * 60, u: 'мин' }; }
+    case 1: { const m = pick([5, 10, 15, 20, 30, 40, 45]); return { q: `1 ч ${m} мин = ? мин`, a: 60 + m, u: 'мин' }; }
+    case 2: { const d = rnd(2, 4); return { q: `${d} сут = ? ч`, a: d * 24, u: 'ч' }; }
+    case 3: { const h = rnd(1, 12); return { q: `1 сут ${h} ч = ? ч`, a: 24 + h, u: 'ч' }; }
+    case 4: { const m = pick([5, 10, 15, 20, 25, 35, 45]); return { q: `1 ч − ${m} мин = ? мин`, a: 60 - m, u: 'мин' }; }
+    default: { const h = rnd(2, 4); return { q: `${h * 60} мин = ? ч`, a: h, u: 'ч' }; }
+  }
+}
+(function () {
+  const sc = scorer('un-score'); let kind = 'len', cur;
+  seg('un-kind', v => { kind = v; make(); });
+  function make() { cur = genUnits(kind); $('un-q').textContent = cur.q; $('un-unit').textContent = cur.u; $('un-ans').value = ''; fb('un-fb', null); }
+  const check = () => { const ok = +$('un-ans').value === cur.a; sc.add(ok); fb('un-fb', ok, ok ? 'Верно!' : `Ответ: ${cur.a} ${cur.u}. Подсказка: 1 см = 10 мм, 1 дм = 10 см, 1 м = 100 см, 1 км = 1000 м, 1 ч = 60 мин, 1 сут = 24 ч.`); };
+  $('un-check').onclick = check; onEnter('un-ans', check); $('un-new').onclick = make; make();
+})();
+
+/* ---------- 18. Часы ---------- */
+(function () {
+  const svg = $('ck-svg'), C = 110; let t = 7 * 60 + 45, quiz = null;
+  const GEN = ['первого', 'второго', 'третьего', 'четвёртого', 'пятого', 'шестого', 'седьмого', 'восьмого', 'девятого', 'десятого', 'одиннадцатого', 'двенадцатого'];
+  const NOM = ['час', 'два', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять', 'десять', 'одиннадцать', 'двенадцать'];
+  const BEZ = { 5: 'пяти', 10: 'десяти', 15: 'четверти', 20: 'двадцати', 25: 'двадцати пяти' };
+  function speak(h, m) {
+    const H = h % 12 === 0 ? 12 : h % 12, nxt = H % 12 + 1;
+    if (m === 0) return H === 1 ? 'ровно час' : `ровно ${NOM[H - 1]} ${plural(H, 'час', 'часа', 'часов')}`;
+    if (m === 15) return `четверть ${GEN[nxt - 1]}`;
+    if (m === 30) return `половина ${GEN[nxt - 1]}`;
+    if (m < 30) return `${m} ${plural(m, 'минута', 'минуты', 'минут')} ${GEN[nxt - 1]}`;
+    const left = 60 - m;
+    return `без ${BEZ[left] || left + ' ' + plural(left, 'минуты', 'минут', 'минут')} ${NOM[nxt - 1]}`;
+  }
+  function draw() {
+    svg.innerHTML = '';
+    el('circle', { cx: C, cy: C, r: 104, fill: '#fff', stroke: '#1f2328', 'stroke-width': 4 }, svg);
+    for (let i = 0; i < 60; i++) {
+      const a = i * 6 * Math.PI / 180, r1 = i % 5 ? 96 : 88;
+      el('line', { x1: C + r1 * Math.sin(a), y1: C - r1 * Math.cos(a), x2: C + 100 * Math.sin(a), y2: C - 100 * Math.cos(a), stroke: '#334155', 'stroke-width': i % 5 ? 1 : 3 }, svg);
+    }
+    for (let i = 1; i <= 12; i++) { const a = i * 30 * Math.PI / 180; el('text', { x: C + 74 * Math.sin(a), y: C - 74 * Math.cos(a) + 7, 'text-anchor': 'middle', 'font-size': 19, 'font-weight': 700 }, svg, i); }
+    const m = t % 60, ha = ((t % 720) / 720) * 2 * Math.PI, ma = m / 60 * 2 * Math.PI;
+    el('line', { x1: C, y1: C, x2: C + 50 * Math.sin(ha), y2: C - 50 * Math.cos(ha), stroke: '#1d4ed8', 'stroke-width': 7, 'stroke-linecap': 'round' }, svg);
+    el('line', { x1: C, y1: C, x2: C + 86 * Math.sin(ma), y2: C - 86 * Math.cos(ma), stroke: '#ea580c', 'stroke-width': 4, 'stroke-linecap': 'round' }, svg);
+    el('circle', { cx: C, cy: C, r: 6, fill: '#1f2328' }, svg);
+    const h = Math.floor(t / 60) % 12, hh = h === 0 ? 12 : h;
+    if (quiz === null) $('ck-out').innerHTML = `<b style="font-size:26px">${hh}:${String(m).padStart(2, '0')}</b><br>${hh} ${plural(hh, 'час', 'часа', 'часов')} ${m} ${plural(m, 'минута', 'минуты', 'минут')}<br>По-другому: <b>${speak(hh, m)}</b><br><span class="muted">на электронных часах: ${hh % 12}:${String(m).padStart(2, '0')} или ${hh % 12 + 12}:${String(m).padStart(2, '0')}</span>`;
+    else $('ck-out').innerHTML = '<b>Который час?</b> Ответьте в окошках ниже.';
+  }
+  document.querySelectorAll('[data-ck]').forEach(b => b.onclick = () => { t = (t + +b.dataset.ck + 720) % 720; draw(); });
+  let drag = false;
+  const setFromEvent = e => {
+    const r = svg.getBoundingClientRect(); const x = (e.clientX - r.left) * 220 / r.width - C, y = (e.clientY - r.top) * 220 / r.height - C;
+    let mm = Math.round(((Math.atan2(x, -y) * 180 / Math.PI + 360) % 360) / 6) % 60;
+    const old = t % 60; let h = Math.floor(t / 60);
+    if (old > 45 && mm < 15) h++; if (old < 15 && mm > 45) h--;
+    t = ((h * 60 + mm) % 720 + 720) % 720; draw();
+  };
+  svg.addEventListener('pointerdown', e => { drag = true; svg.setPointerCapture(e.pointerId); setFromEvent(e); });
+  svg.addEventListener('pointermove', e => { if (drag) setFromEvent(e); });
+  svg.addEventListener('pointerup', () => drag = false);
+  $('ck-quiz').onclick = () => { t = rnd(0, 143) * 5; quiz = t; $('ck-qrow').style.display = ''; $('ck-h').value = $('ck-m').value = ''; fb('ck-fb', null); draw(); };
+  const check = () => {
+    if (quiz === null) return;
+    const h = +$('ck-h').value % 12, m = +$('ck-m').value, H = Math.floor(quiz / 60) % 12, M = quiz % 60;
+    const ok = h === H && m === M; quiz = null; draw();
+    fb('ck-fb', ok, ok ? 'Верно!' : 'Посмотрите на ответ выше. Короткая стрелка показывает час, который уже <b>прошёл</b>, даже если она почти у следующего числа.');
+  };
+  $('ck-check').onclick = check; onEnter('ck-m', check);
+  draw();
+})();
+
+/* ---------- 19. Дерево возможностей ---------- */
+(function () {
+  const SETS = {
+    digits: { l1: ['1', '2', '3'], l2: (a) => ['1', '2', '3'].filter(x => x !== a), join: (a, b) => a + b, what: 'двузначных чисел', exp: '3 · 2 = 6' },
+    digitsr: { l1: ['1', '2', '3'], l2: () => ['1', '2', '3'], join: (a, b) => a + b, what: 'двузначных чисел', exp: '3 · 3 = 9' },
+    clothes: { l1: ['🔴', '🟢', '🔵'], l2: () => ['Ш1', 'Ш2'], join: (a, b) => a + b, what: 'нарядов (футболка + шорты)', exp: '3 · 2 = 6' },
+    ice: { l1: ['рожок', 'стакан'], l2: () => ['ваниль', 'шоколад', 'клубника'], join: (a, b) => `${a}+${b}`, what: 'вариантов мороженого', exp: '2 · 3 = 6' }
+  };
+  function draw() {
+    const S = SETS[$('tr-kind').value], svg = $('tr-svg'); svg.innerHTML = '';
+    const leaves = []; S.l1.forEach(a => S.l2(a).forEach(b => leaves.push([a, b])));
+    const W = 440, lw = W / leaves.length;
+    el('circle', { cx: W / 2, cy: 20, r: 8, fill: '#1f2328' }, svg);
+    let li = 0;
+    S.l1.forEach(a => {
+      const kids = S.l2(a), x0 = (li + kids.length / 2) * lw;
+      el('line', { x1: W / 2, y1: 20, x2: x0, y2: 90, stroke: '#94a3b8', 'stroke-width': 2 }, svg);
+      el('circle', { cx: x0, cy: 95, r: 17, fill: '#dbeafe', stroke: '#1d4ed8' }, svg);
+      el('text', { x: x0, y: 101, 'text-anchor': 'middle', 'font-size': a.length > 3 ? 10 : 16 }, svg, a);
+      kids.forEach(b => {
+        const x = (li + 0.5) * lw;
+        el('line', { x1: x0, y1: 112, x2: x, y2: 170, stroke: '#94a3b8', 'stroke-width': 2 }, svg);
+        el('circle', { cx: x, cy: 178, r: 15, fill: '#fef3c7', stroke: '#d97706' }, svg);
+        el('text', { x, y: 183, 'text-anchor': 'middle', 'font-size': b.length > 3 ? 8 : 13 }, svg, b);
+        const leaf = S.join(a, b);
+        el('text', { x, y: 225, 'text-anchor': 'middle', 'font-size': leaf.length > 6 ? 8 : 15, 'font-weight': 700, transform: leaf.length > 6 ? `rotate(-35 ${x} 225)` : '' }, svg, leaf);
+        li++;
+      });
+    });
+    $('tr-out').innerHTML = `Всего <b>${leaves.length}</b> ${S.what}: ${S.exp}.`;
+  }
+  $('tr-kind').onchange = draw; draw();
+})();
+</script>
+<script>
+"use strict";
+/* ---------- 20. Текстовые задачи ---------- */
+const NAMES = [['Маша', 'Маши', 'у Маши'], ['Петя', 'Пети', 'у Пети'], ['Оля', 'Оли', 'у Оли'], ['Дима', 'Димы', 'у Димы'], ['Катя', 'Кати', 'у Кати'], ['Саша', 'Саши', 'у Саши'], ['Аня', 'Ани', 'у Ани'], ['Миша', 'Миши', 'у Миши']];
+const ITEMS = [['наклейка', 'наклейки', 'наклеек'], ['марка', 'марки', 'марок'], ['машинка', 'машинки', 'машинок'], ['открытка', 'открытки', 'открыток'], ['значок', 'значка', 'значков'], ['орех', 'ореха', 'орехов']];
+function two() { const a = pick(NAMES); let b = pick(NAMES); while (b === a) b = pick(NAMES); return [a, b]; }
+const itf = (it, n) => plural(n, it[0], it[1], it[2]);
+function genWP(type) {
+  const T = type === 'all' ? pick(['part', 'diff', 'mult', 'dive', 'divc', 'times', 'ratio', 'indir', 'comp']) : type;
+  const [A, B] = two(), it = pick(ITEMS);
+  switch (T) {
+    case 'part': {
+      if (Math.random() < 0.5) { const a = rnd(12, 60), b = rnd(12, 39); return { q: `В вазе ${a} красных и ${b} белых роз. Сколько всего роз в вазе?`, a: a + b, u: 'роз', hint: 'Известны обе части, нужно целое. Целое находим сложением.', sol: `${a} + ${b} = ${a + b}` }; }
+      const w = rnd(40, 95), a = rnd(11, w - 10); return { q: `В классной библиотеке ${w} книг. Из них ${a} — сказки, остальные — про животных. Сколько книг про животных?`, a: w - a, u: 'книг', hint: 'Известно целое и одна часть. Часть находим вычитанием: целое − другая часть.', sol: `${w} − ${a} = ${w - a}` };
+    }
+    case 'diff': {
+      const a = rnd(25, 80), b = rnd(8, a - 5), d = rnd(3, 19);
+      const v = rnd(0, 2);
+      if (v === 0) return { q: `${A[2][0].toUpperCase() + A[2].slice(1)} ${a} ${itf(it, a)}, ${B[2]} ${b}. На сколько ${itf(it, 5)} ${A[2]} больше?`, a: a - b, u: '', hint: 'На сколько больше — из большего вычитаем меньшее.', sol: `${a} − ${b} = ${a - b}` };
+      if (v === 1) return { q: `${A[2][0].toUpperCase() + A[2].slice(1)} ${a} ${itf(it, a)}, а ${B[2]} на ${d} больше. Сколько ${itf(it, 5)} ${B[2]}?`, a: a + d, u: '', hint: '«На … больше» — прибавляем.', sol: `${a} + ${d} = ${a + d}` };
+      return { q: `${A[2][0].toUpperCase() + A[2].slice(1)} ${a} ${itf(it, a)}, а ${B[2]} на ${d} меньше. Сколько ${itf(it, 5)} ${B[2]}?`, a: a - d, u: '', hint: '«На … меньше» — вычитаем.', sol: `${a} − ${d} = ${a - d}` };
+    }
+    case 'mult': { const n = rnd(2, 9), k = rnd(2, 9); const box = pick([['каждой коробке', 'коробках', 'карандашей'], ['каждом пакете', 'пакетах', 'яблок'], ['каждом ряду', 'рядах', 'стульев']]); return { q: `В ${box[0]} по ${n} ${box[2]}. Сколько ${box[2]} в ${k} ${box[1]}?`, a: n * k, u: '', hint: `Одинаковые части: по ${n} взять ${k} раз. Целое из равных частей находим умножением.`, sol: `${n} · ${k} = ${n * k}` }; }
+    case 'dive': { const q = rnd(2, 9), k = rnd(2, 9); return { q: `${q * k} ${plural(q * k, "конфету", "конфеты", "конфет")} разложили поровну на ${k} ${plural(k, 'тарелку', 'тарелки', 'тарелок')}. Сколько конфет на каждой тарелке?`, a: q, u: '', hint: 'Знаем, на сколько частей делим (число тарелок). Деление на равные части.', sol: `${q * k} : ${k} = ${q}` }; }
+    case 'divc': { const q = rnd(2, 9), k = rnd(2, 9); return { q: `${q * k} ${plural(q * k, "конфету", "конфеты", "конфет")} разложили в пакеты, по ${k} в каждый. Сколько получилось пакетов?`, a: q, u: '', hint: 'Знаем, сколько в одной части (в пакете). Деление по содержанию.', sol: `${q * k} : ${k} = ${q}` }; }
+    case 'times': {
+      const b = rnd(2, 9), k = rnd(2, 5);
+      if (Math.random() < 0.5) return { q: `Кот весит ${b} кг, а собака в ${k} ${rz(k)} тяжелее. Сколько весит собака?`, a: b * k, u: 'кг', hint: '«В … раз больше» — умножаем.', sol: `${b} · ${k} = ${b * k}` };
+      return { q: `Синяя лента длиной ${b * k} дм, а красная в ${k} ${rz(k)} короче. Какой длины красная лента?`, a: b, u: 'дм', hint: '«В … раз меньше» — делим.', sol: `${b * k} : ${k} = ${b}` };
+    }
+    case 'ratio': { const b = rnd(2, 9), k = rnd(2, 6); return { q: `Тетрадь стоит ${b} р., а альбом ${b * k} р. Во сколько раз альбом дороже тетради?`, a: k, u: '', hint: 'Во сколько раз — большее делим на меньшее.', sol: `${b * k} : ${b} = ${k}` }; }
+    case 'indir': {
+      const v = rnd(0, 2), a = rnd(20, 70), d = rnd(3, 15), k = rnd(2, 5), bb = rnd(2, 9);
+      if (v === 0) return { q: `${A[2][0].toUpperCase() + A[2].slice(1)} ${a} ${itf(it, a)}, это на ${d} больше, чем ${B[2]}. Сколько ${itf(it, 5)} ${B[2]}?`, a: a - d, u: '', hint: `Слово «больше» обманывает! У кого больше? ${A[2].replace('у ', 'У ')}. Значит, ${B[2]} меньше — вычитаем.`, sol: `${a} − ${d} = ${a - d}` };
+      if (v === 1) return { q: `${A[2][0].toUpperCase() + A[2].slice(1)} ${a} ${itf(it, a)}, это на ${d} меньше, чем ${B[2]}. Сколько ${itf(it, 5)} ${B[2]}?`, a: a + d, u: '', hint: `У кого меньше? ${A[2].replace('у ', 'У ')}. Значит, ${B[2]} больше — прибавляем.`, sol: `${a} + ${d} = ${a + d}` };
+      return { q: `${A[2][0].toUpperCase() + A[2].slice(1)} ${bb * k} ${itf(it, bb * k)}, это в ${k} ${rz(k)} больше, чем ${B[2]}. Сколько ${itf(it, 5)} ${B[2]}?`, a: bb, u: '', hint: `${B[2].replace('у ', 'У ')} в ${k} ${rz(k)} меньше — делим.`, sol: `${bb * k} : ${k} = ${bb}` };
+    }
+    default: {
+      const v = rnd(0, 2);
+      if (v === 0) { const n = rnd(4, 9), k = rnd(2, 5), m = rnd(3, n * k - 2); return { q: `Купили ${k} ${plural(k, 'пачку', 'пачки', 'пачек')} печенья, по ${n} штук в каждой. Съели ${m} печений. Сколько печений осталось?`, a: n * k - m, u: '', hint: 'Чтобы узнать, сколько осталось, надо знать, сколько было. А сколько было? Это по ' + n + ' взять ' + k + ' раз.', sol: `1) ${n} · ${k} = ${n * k}; 2) ${n * k} − ${m} = ${n * k - m}` }; }
+      if (v === 1) { const a = rnd(2, 9), k = rnd(2, 4); return { q: `${A[2][0].toUpperCase() + A[2].slice(1)} ${a} ${itf(it, a)}, а ${B[2]} в ${k} ${rz(k)} больше. Сколько ${itf(it, 5)} у них вместе?`, a: a + a * k, u: '', hint: `Чтобы найти, сколько вместе, надо знать, сколько ${B[2]}. Это в ${k} ${rz(k)} больше, чем ${a}.`, sol: `1) ${a} · ${k} = ${a * k}; 2) ${a} + ${a * k} = ${a + a * k}` }; }
+      const p = rnd(3, 9), k = rnd(2, 6), N = p * k + rnd(5, 40); return { q: `У Оли было ${N} рублей. Она купила ${k} ${plural(k, 'тетрадь', 'тетради', 'тетрадей')} по ${p} рублей. Сколько денег у неё осталось?`, a: N - p * k, u: 'р.', hint: 'Сначала узнай, сколько стоят все тетради (одинаковые цены → умножение).', sol: `1) ${p} · ${k} = ${p * k}; 2) ${N} − ${p * k} = ${N - p * k}` };
+    }
+  }
+}
+(function () {
+  const sc = scorer('wp-score'); let cur;
+  function make() { cur = genWP($('wp-type').value); $('wp-q').textContent = cur.q; $('wp-unit').textContent = cur.u; $('wp-ans').value = ''; fb('wp-fb', null); }
+  const check = () => { const ok = +$('wp-ans').value === cur.a; sc.add(ok); fb('wp-fb', ok, ok ? `Верно! ${cur.sol}.` : 'Пока нет. Нажмите «Подсказка» и нарисуйте схему.'); };
+  $('wp-check').onclick = check; onEnter('wp-ans', check);
+  $('wp-hint').onclick = () => fb('wp-fb', true, '💡 ' + cur.hint);
+  $('wp-sol').onclick = () => fb('wp-fb', true, `Решение: ${cur.sol}. Ответ: ${cur.a}${cur.u ? ' ' + cur.u : ''}.`);
+  $('wp-new').onclick = make; $('wp-type').onchange = make; make();
+})();
+
+/* ---------- 21. Смешанный тренажёр и печать ---------- */
+const DRILL = {
+  add2: ['Двузначные ± (переход через десяток)', () => { if (Math.random() < .5) { const a = rnd(15, 69), b = rnd(12, 99 - a); return [`${a} + ${b} =`, a + b]; } const a = rnd(30, 99), b = rnd(11, a - 5); return [`${a} − ${b} =`, a - b]; }],
+  add3: ['Трёхзначные ± (столбиком)', () => { if (Math.random() < .5) { const a = rnd(100, 600), b = rnd(100, 999 - a); return [`${a} + ${b} =`, a + b]; } const a = pick([rnd(200, 999), rnd(2, 9) * 100]), b = rnd(100, a - 1); return [`${a} − ${b} =`, a - b]; }],
+  cmp3: ['Сравнение трёхзначных', () => { const a = rnd(100, 999); let b = pick([a + rnd(-9, 9), rnd(100, 999), Number(String(a).split('').reverse().join('')) || a + 1]); if (b < 100) b = a + 10; return [`${a} ☐ ${b} (поставь &gt;, &lt; или =)`, a > b ? '>' : a < b ? '<' : '=']; }],
+  order: ['Порядок действий', () => { const e = genExpr(pick([1, 2, 3])); return [exprText(e.tokens) + ' =', e.value]; }],
+  mul: ['Таблица умножения', () => { const a = rnd(2, 9), b = rnd(2, 9); return [`${a} · ${b} =`, a * b]; }],
+  div: ['Табличное деление', () => { const a = rnd(2, 9), b = rnd(2, 9); return [`${a * b} : ${a} =`, b]; }],
+  zero: ['Умножение и деление с 0 и 1', () => { const a = rnd(2, 99); return pick([[`${a} · 1 =`, a], [`${a} · 0 =`, 0], [`0 : ${a} =`, 0], [`${a} : ${a} =`, 1], [`${a} : 1 =`, a], [`1 · ${a} =`, a]]); }],
+  round: ['Круглые числа, ×10 и ×100', () => { const a = rnd(2, 9), b = rnd(2, 9); return pick([[`${a}0 · ${b} =`, a * b * 10], [`${a * b}0 : ${a} =`, b * 10], [`${a * b}0 : ${a}0 =`, b], [`${a} · 100 =`, a * 100], [`${a}00 : 10 =`, a * 10], [`${a}0 · 10 =`, a * 100]]); }],
+  distr: ['Умножение и деление суммы на число', () => { if (Math.random() < .5) { const a = rnd(11, 39), c = rnd(2, 4); return [`${a} · ${c} =`, a * c]; } const c = rnd(2, 6), q = rnd(11, Math.floor(99 / c)); return [`${q * c} : ${c} =`, q]; }],
+  eq: ['Уравнения', () => { const e = genEq(3); return [`${e.text}, x =`, e.x]; }],
+  rem: ['Деление с остатком', () => { const k = rnd(2, 9), n = k * rnd(1, 9) + rnd(1, k - 1); return [`${n} : ${k} = ? (ост. ?)`, `${Math.floor(n / k)} (ост. ${n % k})`]; }],
+  units: ['Единицы длины и времени', () => { const u = genUnits(pick(['len', 'time'])); return [u.q, `${u.a} ${u.u}`]; }],
+  wp: ['Текстовые задачи', () => { const w = genWP('all'); return [w.q, w.a + (w.u ? ' ' + w.u : '')]; }]
+};
+(function () {
+  const def = ['add3', 'order', 'mul', 'div', 'round', 'eq', 'rem', 'wp'];
+  $('dr-topics').innerHTML = Object.entries(DRILL).map(([k, v]) => `<label><input type="checkbox" value="${k}" ${def.includes(k) ? 'checked' : ''}> ${v[0]}</label>`).join('');
+  let items = [];
+  function make() {
+    const keys = [...$('dr-topics').querySelectorAll('input:checked')].map(x => x.value);
+    if (!keys.length) { $('dr-list').innerHTML = '<li>Выберите хотя бы одну тему.</li>'; return; }
+    const n = +$('dr-n').value; items = [];
+    for (let i = 0; i < n; i++) { const k = keys[i % keys.length]; const [q, a] = DRILL[k][1](); items.push({ k, q, a }); }
+    items.sort((x, y) => Object.keys(DRILL).indexOf(x.k) - Object.keys(DRILL).indexOf(y.k));
+    $('dr-list').innerHTML = items.map((it, i) => `<li style="break-inside:avoid">${it.q} <input class="tans" data-i="${i}"> <span class="res" data-i="${i}"></span></li>`).join('');
+    $('dr-score').textContent = '';
+  }
+  const norm = s => String(s).replace(/\s+/g, '').replace(/ост\.?/g, 'ост').replace(/[()]/g, '').replace(/[а-яё.]+$/i, '').toLowerCase();
+  function checkAll() {
+    let ok = 0;
+    items.forEach((it, i) => {
+      const inp = document.querySelector(`.tans[data-i="${i}"]`), res = document.querySelector(`.res[data-i="${i}"]`);
+      const v = inp.value.trim(); let good;
+      if (typeof it.a === 'number') good = v !== '' && +v.replace(',', '.') === it.a;
+      else if (/^[<>=]$/.test(it.a)) good = v === it.a;
+      else { const want = numsIn(it.a), got = numsIn(v); good = want.length === got.length && want.every((x, j) => x === got[j]); }
+      if (good) ok++;
+      res.innerHTML = good ? '✅' : `❌ <span class="muted">${String(it.a).replace('<', '&lt;').replace('>', '&gt;')}</span>`;
+    });
+    $('dr-score').textContent = `верно ${ok} из ${items.length}`;
+  }
+  function print() {
+    if (!items.length) make();
+    const today = new Date().toLocaleDateString('ru-RU');
+    $('sheet').innerHTML = `<div class="pg"><h2>Математика, 2 класс — самостоятельная работа</h2><p>Имя: ____________________ &nbsp; Дата: ${today}</p><ol>${items.map(it => `<li>${it.q} ________</li>`).join('')}</ol></div>` +
+      `<div><h2>Ответы (для родителя)</h2><ol>${items.map(it => `<li>${it.q.replace(/ =$/, '')} → <b>${String(it.a).replace('<', '&lt;').replace('>', '&gt;')}</b></li>`).join('')}</ol></div>`;
+    window.print();
+  }
+  $('dr-make').onclick = make; $('dr-check').onclick = checkAll; $('dr-print').onclick = print;
+  make();
+})();
+</script>
+</body>
+</html>
